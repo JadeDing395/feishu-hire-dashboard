@@ -91,7 +91,7 @@ python3 dashboard_build/build.py
 
 ## 历史数据接入(可选 — 老系统 Excel)
 
-如果你的公司在用飞书招聘之前是别的系统(比如 Moka),想把跨系统数据合并到一个看板,把导出的 Excel 放到 `data/historical_data/` 下。仓库里 `examples/sample_data/historical_data/` 提供了 schema 范例,关键字段:
+如果你的公司在用飞书招聘之前是别的 ATS(比如 Moka / Beisen / Workday 等),想把跨系统数据合并到一个看板,把导出的 Excel 放到 `data/historical_data/` 下。仓库里 `examples/sample_data/historical_data/` 提供了 schema 范例,关键字段:
 
 - `historical_hr_offer_summary.json` — HR 维度的 Offer 聚合
 - `historical_offer_detail.json` — Offer 候选人级明细
@@ -130,12 +130,12 @@ launchctl load -w ~/Library/LaunchAgents/com.jade.hire-dashboard-refresh.plist
 
 ## 为什么造这个轮子
 
-飞书招聘后台自带的报表:
+飞书招聘后台自带的报表通常存在几类共性问题:
 
-- 维度交叉受限(比如想看"心动 × 校招 × 3-1 以上职级 × 内推"这种四维交叉,后台自带模板拼不出来)
-- 跨系统(老系统 Moka + 新系统飞书)无法合并对比
-- 没有 HR 个人维度的产出 / 漏斗效率视图
-- 历史 Excel 没法和实时数据并排
+- 维度交叉受限(多维筛选 / 透视的组合往往拼不出来)
+- 跨系统数据(老 ATS Excel 导出 + 新系统 OpenAPI)无法合并对比
+- 缺少 HR 个人维度的产出 / 漏斗效率视图
+- 历史归档数据和实时数据没办法并排看
 
 所以自己拉接口写一份,核心三个文件:
 - `scripts/refresh_hire_dashboard_data.py` — 数据 ETL
