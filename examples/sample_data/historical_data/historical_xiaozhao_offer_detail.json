@@ -1,0 +1,18 @@
+[
+  {
+    "dept_l2": "职能部门",
+    "dept_l3": "实习组",
+    "job_title": "产品运营实习生",
+    "talent_name": "历史候选人丙",
+    "job_level": "校招",
+    "recruiter_name": "示例HR甲",
+    "offer_sender_name": "示例HR甲",
+    "channel_leaf": "内部推荐",
+    "referrer_name": "推荐人乙",
+    "recruit_start": "2026-01-15",
+    "offer_sent": "2026-02-15",
+    "expected_onboard": "2026-03-15",
+    "accepted": true,
+    "onboarded": false
+  }
+]

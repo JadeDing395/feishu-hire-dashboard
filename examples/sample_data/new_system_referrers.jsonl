@@ -1,0 +1,2 @@
+{"application_id":"demo_app_001","talent_id":"demo_talent_001","talent_name":"张三","referrer_name":"推荐人甲","referrer_user_id":"demo_user_ref_001","stage":"简历初筛","job_title":"客户端开发工程师","job_level_list":["2-1","2-2"],"process_type":1,"dept_l1":"工作室 A"}
+{"application_id":"demo_app_004","talent_id":"demo_talent_004","talent_name":"赵六","referrer_name":"推荐人丙","referrer_user_id":"demo_user_ref_003","stage":"已入职","job_title":"客户端开发工程师","job_level_list":["2-1","2-2"],"process_type":1,"dept_l1":"工作室 A"}

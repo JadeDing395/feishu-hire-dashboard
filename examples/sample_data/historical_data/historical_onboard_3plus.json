@@ -1,0 +1,13 @@
+[
+  {
+    "dept_l2": "工作室 B",
+    "dept_l3": "项目组 B",
+    "job_title": "后端开发工程师",
+    "talent_name": "示例高阶候选人",
+    "job_level": "3-1",
+    "recruiter_name": "示例HR乙",
+    "offer_sender_name": "示例HR乙",
+    "channel_leaf": "示例招聘网站",
+    "onboarded": true
+  }
+]

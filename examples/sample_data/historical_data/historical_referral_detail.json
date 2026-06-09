@@ -1,0 +1,28 @@
+[
+  {
+    "referrer_name": "推荐人甲",
+    "talent_name": "历史候选人甲",
+    "channel": "内推",
+    "stage": "已入职",
+    "onboarded": true,
+    "accepted": true,
+    "job_level": "2-2",
+    "job_title": "客户端开发工程师",
+    "source_file": "sample.xlsx",
+    "source_sheet": "Sheet1",
+    "source_row": 2
+  },
+  {
+    "referrer_name": "推荐人乙",
+    "talent_name": "历史候选人丙",
+    "channel": "内推",
+    "stage": "Offer沟通",
+    "onboarded": false,
+    "accepted": true,
+    "job_level": "校招",
+    "job_title": "产品运营实习生",
+    "source_file": "sample.xlsx",
+    "source_sheet": "Sheet1",
+    "source_row": 3
+  }
+]

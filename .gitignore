@@ -1,0 +1,48 @@
+# 数据 / 中间产物 — 全部不进库
+.automation_tmp/
+data/
+**/*.xlsx
+**/*.xls
+
+# 真实数据(以下 pattern 默认忽略,但 examples/sample_data/ 显式放行)
+/**/*.jsonl
+/**/historical_data/
+/**/hire_*.json
+/**/hr_*.json
+/**/dept_*.json
+/**/level_canonical.json
+/**/feishu_*.json
+/**/historical_*.json
+/**/referral_*.json
+/**/excluded_test_jobs.json
+/**/new_system_referrers*.json
+/**/dept_l1_mapping_*.json
+/**/unassigned_leaf_breakdown.json
+
+# 显式放行 sample data(脱敏假数据,跟代码一起开源)
+!examples/sample_data/
+!examples/sample_data/**
+
+# 渲染输出
+**/招聘看板.html
+**/index.html
+/tmp/
+
+# 凭据
+**/.lark-cli/
+**/lark-cli
+*.secret
+*.token
+*credentials*
+
+# 日志
+**/cron_logs/
+*.log
+
+# 系统
+.DS_Store
+.idea/
+.vscode/
+__pycache__/
+*.pyc
+node_modules/

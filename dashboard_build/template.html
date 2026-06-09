@@ -1,0 +1,4287 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>招聘看板</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+<style>
+/* ========================================
+   THEMES — 5 distinct visual identities
+   ======================================== */
+:root, [data-theme="glass"] {
+  --bg: #0b0d14;
+  --bg-overlay: radial-gradient(ellipse 900px 500px at 50% -60px, rgba(99,102,241,0.13) 0%, transparent 70%),
+                radial-gradient(ellipse 600px 400px at 100% 80%, rgba(34,211,238,0.06) 0%, transparent 60%);
+  --card: rgba(255,255,255,0.04);
+  --card-hover: rgba(255,255,255,0.06);
+  --card-blur: 14px;
+  --border: rgba(255,255,255,0.08);
+  --border-strong: rgba(255,255,255,0.18);
+  --primary: #818cf8;
+  --primary-soft: rgba(129,140,248,0.18);
+  --accent-1: #22d3ee;
+  --accent-2: #34d399;
+  --accent-3: #fbbf24;
+  --accent-4: #f87171;
+  --accent-5: #c084fc;
+  --text-1: #f1f5f9;
+  --text-2: #cbd5e1;
+  --text-3: #94a3b8;
+  --text-4: #64748b;
+  --highlight-bg: rgba(129,140,248,0.14);
+  --highlight-border: rgba(129,140,248,0.55);
+  --highlight-text: #c7d2fe;
+  --shadow: 0 24px 60px rgba(0,0,0,0.5);
+  --radius: 14px;
+  --radius-sm: 8px;
+  --font: -apple-system, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+  --font-num: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --bg-pattern: none;
+}
+[data-theme="cyber"] {
+  --bg: #03060f;
+  --bg-overlay: radial-gradient(ellipse 800px 400px at 20% 0%, rgba(0,255,210,0.06) 0%, transparent 60%),
+                radial-gradient(ellipse 600px 300px at 100% 100%, rgba(255,0,170,0.05) 0%, transparent 60%);
+  --bg-pattern:
+    linear-gradient(rgba(34,211,238,0.05) 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(90deg, rgba(34,211,238,0.05) 1px, transparent 1px) 0 0 / 32px 32px;
+  --card: rgba(8,14,28,0.7);
+  --card-hover: rgba(13,22,42,0.85);
+  --card-blur: 6px;
+  --border: rgba(0,255,210,0.18);
+  --border-strong: rgba(0,255,210,0.4);
+  --primary: #00ffd2;
+  --primary-soft: rgba(0,255,210,0.12);
+  --accent-1: #00b0ff;
+  --accent-2: #76ff03;
+  --accent-3: #ffea00;
+  --accent-4: #ff1744;
+  --accent-5: #d500f9;
+  --text-1: #d4fff8;
+  --text-2: #82c5b8;
+  --text-3: #4f8a7e;
+  --text-4: #325952;
+  --highlight-bg: rgba(0,255,210,0.1);
+  --highlight-border: #00ffd2;
+  --highlight-text: #00ffd2;
+  --shadow: 0 0 30px rgba(0,255,210,0.15);
+  --radius: 4px;
+  --radius-sm: 2px;
+  --font: "JetBrains Mono", "SF Mono", Menlo, monospace;
+  --font-num: "JetBrains Mono", "SF Mono", Menlo, monospace;
+}
+[data-theme="minimal"] {
+  --bg: #ffffff;
+  --bg-overlay: none;
+  --bg-pattern: none;
+  --card: #ffffff;
+  --card-hover: #fafafa;
+  --card-blur: 0;
+  --border: #e5e5e5;
+  --border-strong: #cccccc;
+  --primary: #000000;
+  --primary-soft: #f4f4f4;
+  --accent-1: #2563eb;
+  --accent-2: #16a34a;
+  --accent-3: #d97706;
+  --accent-4: #dc2626;
+  --accent-5: #9333ea;
+  --text-1: #0a0a0a;
+  --text-2: #404040;
+  --text-3: #737373;
+  --text-4: #a3a3a3;
+  --highlight-bg: #ffffff;
+  --highlight-border: #0a0a0a;
+  --highlight-text: #0a0a0a;
+  --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 12px rgba(0,0,0,0.04);
+  --radius: 6px;
+  --radius-sm: 4px;
+  --font: -apple-system, "PingFang SC", "Helvetica Neue", sans-serif;
+  --font-num: ui-monospace, "SF Mono", Menlo, monospace;
+}
+[data-theme="business"] {
+  --bg: #14171f;
+  --bg-overlay: radial-gradient(ellipse 1000px 400px at 50% -100px, rgba(212,175,55,0.08) 0%, transparent 70%);
+  --bg-pattern: none;
+  --card: #1c2028;
+  --card-hover: #232831;
+  --card-blur: 0;
+  --border: rgba(212,175,55,0.18);
+  --border-strong: rgba(212,175,55,0.4);
+  --primary: #d4af37;
+  --primary-soft: rgba(212,175,55,0.12);
+  --accent-1: #c0a172;
+  --accent-2: #8fb578;
+  --accent-3: #d4af37;
+  --accent-4: #c44545;
+  --accent-5: #b18d6c;
+  --text-1: #f5ecd7;
+  --text-2: #c7b890;
+  --text-3: #8a8068;
+  --text-4: #5f5949;
+  --highlight-bg: rgba(212,175,55,0.08);
+  --highlight-border: #d4af37;
+  --highlight-text: #d4af37;
+  --shadow: 0 10px 40px rgba(0,0,0,0.4);
+  --radius: 2px;
+  --radius-sm: 1px;
+  --font: "Noto Serif SC", "Source Han Serif", "Songti SC", serif;
+  --font-num: "Playfair Display", "Times New Roman", serif;
+}
+[data-theme="soft"] {
+  --bg: #fdfaf7;
+  --bg-overlay: radial-gradient(ellipse 1000px 500px at 50% 0%, rgba(167,139,250,0.08) 0%, transparent 65%),
+                radial-gradient(ellipse 600px 400px at 100% 100%, rgba(251,191,182,0.1) 0%, transparent 60%);
+  --bg-pattern: none;
+  --card: rgba(255,255,255,0.7);
+  --card-hover: rgba(255,255,255,0.92);
+  --card-blur: 12px;
+  --border: rgba(167,139,250,0.18);
+  --border-strong: rgba(167,139,250,0.35);
+  --primary: #a78bfa;
+  --primary-soft: rgba(167,139,250,0.16);
+  --accent-1: #60a5fa;
+  --accent-2: #6ee7b7;
+  --accent-3: #fbbf24;
+  --accent-4: #fb7185;
+  --accent-5: #f9a8d4;
+  --text-1: #3b2f4d;
+  --text-2: #6b5b80;
+  --text-3: #9a8aae;
+  --text-4: #c4b8d4;
+  --highlight-bg: rgba(167,139,250,0.1);
+  --highlight-border: #a78bfa;
+  --highlight-text: #7c3aed;
+  --shadow: 0 16px 50px rgba(167,139,250,0.18);
+  --radius: 22px;
+  --radius-sm: 14px;
+  --font: "PingFang SC", "Noto Sans SC", "Quicksand", sans-serif;
+  --font-num: "Quicksand", ui-rounded, sans-serif;
+}
+
+/* ========================================
+   Base layout
+   ======================================== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body {
+  background: var(--bg); color: var(--text-1);
+  font-family: var(--font);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.3s, color 0.3s;
+}
+body::before {
+  content: ''; position: fixed; inset: 0;
+  background: var(--bg-overlay), var(--bg-pattern);
+  background-color: var(--bg);
+  pointer-events: none; z-index: 0;
+  transition: background 0.3s;
+}
+.wrap { max-width: 1480px; margin: 0 auto; padding: 0 32px 64px; position: relative; z-index: 1; }
+
+.header {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 18px; padding: 24px 0 20px;
+  border-bottom: 1px solid var(--border);
+}
+.header-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.logo {
+  width: 40px; height: 40px;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--accent-1) 100%);
+  border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 0 20px var(--primary-soft);
+}
+[data-theme="minimal"] .logo { background: var(--primary); box-shadow: none; }
+[data-theme="business"] .logo { background: linear-gradient(135deg, #d4af37 0%, #b8932f 100%); }
+.logo svg { width: 22px; height: 22px; }
+.header-title { font-size: 18px; font-weight: 650; letter-spacing: -0.4px; color: var(--text-1); }
+.header-sub { font-size: 11px; color: var(--text-4); margin-top: 3px; }
+.header-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+.badge {
+  font-size: 11px; color: var(--text-3);
+  display: inline-flex; align-items: center; gap: 6px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  backdrop-filter: blur(var(--card-blur));
+  white-space: nowrap;
+}
+.badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 6px var(--accent-2); }
+
+/* Theme switcher */
+.theme-wrap { position: relative; }
+.theme-btn {
+  font-size: 11px; color: var(--text-2);
+  border: 1px solid var(--border);
+  background: var(--card);
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  cursor: pointer; font-family: var(--font);
+  transition: all 0.18s;
+}
+.theme-btn:hover { color: var(--text-1); border-color: var(--border-strong); }
+.theme-menu {
+  display: none;
+  position: absolute; right: 0; top: calc(100% + 8px);
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); box-shadow: var(--shadow);
+  backdrop-filter: blur(20px);
+  min-width: 220px; padding: 8px; z-index: 30;
+}
+.theme-menu.is-open { display: block; }
+.theme-item {
+  padding: 10px 12px; border-radius: var(--radius-sm); cursor: pointer;
+  font-size: 12.5px; color: var(--text-2);
+  display: flex; align-items: center; gap: 10px;
+}
+.theme-item:hover { background: var(--primary-soft); color: var(--text-1); }
+.theme-item.is-active { color: var(--primary); font-weight: 600; }
+.theme-swatch { width: 18px; height: 18px; border-radius: 5px; flex: 0 0 auto; }
+.theme-hint {
+  font-size: 10.5px; color: var(--text-4);
+  padding: 8px 12px 4px;
+  border-top: 1px solid var(--border);
+  margin-top: 4px; line-height: 1.5;
+}
+.theme-hint code {
+  background: var(--primary-soft); color: var(--primary);
+  padding: 1px 5px; border-radius: 4px; font-size: 10px;
+}
+
+/* Filter bar */
+.filters {
+  display: flex; flex-wrap: wrap; align-items: center;
+  gap: 8px; padding: 16px 0; border-bottom: 1px solid var(--border);
+}
+.filter-label {
+  font-size: 11px; color: var(--text-4);
+  letter-spacing: 0.3px; text-transform: uppercase;
+  margin-left: 4px;
+}
+select, input[type=date], .multi-btn, .mini-select {
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--text-1);
+  padding: 7px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 12.5px;
+  font-family: var(--font);
+  cursor: pointer;
+  outline: none;
+  min-height: 32px;
+  transition: all 0.18s;
+}
+select:hover, input[type=date]:hover, .multi-btn:hover, .mini-select:hover { border-color: var(--border-strong); }
+select:focus, input[type=date]:focus, .multi-btn:focus, .mini-select:focus { border-color: var(--primary); }
+.mini-select { padding: 4px 10px; min-height: 26px; font-size: 11.5px; }
+
+.custom-dates { display: none; align-items: center; gap: 6px; }
+.custom-dates.is-open { display: inline-flex; }
+
+.multi { position: relative; }
+.multi-panel {
+  display: none;
+  position: absolute; top: calc(100% + 6px); left: 0;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); box-shadow: var(--shadow);
+  backdrop-filter: blur(20px);
+  min-width: 280px; max-height: 360px;
+  overflow: auto; padding: 6px;
+  z-index: 25;
+}
+.multi-panel.is-open { display: block; }
+.multi-panel .multi-actions {
+  display: flex; gap: 6px; padding: 6px 8px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 4px;
+  position: sticky; top: 0;
+  background: var(--card);
+  backdrop-filter: blur(20px);
+}
+.multi-action-btn {
+  font-size: 10.5px; color: var(--primary);
+  border: 1px solid var(--border);
+  background: var(--primary-soft);
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  cursor: pointer; font-family: var(--font);
+}
+.multi-action-btn:hover { color: var(--text-1); background: var(--primary); }
+[data-theme="minimal"] .multi-action-btn:hover { color: #fff; }
+.multi-item {
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 12px;
+  display: flex; align-items: center; gap: 8px;
+  color: var(--text-2);
+  user-select: none;
+}
+.multi-item:hover { background: var(--primary-soft); color: var(--text-1); }
+.multi-item input { margin: 0; cursor: pointer; }
+.multi-item.is-active { color: var(--primary); }
+
+/* Tabs */
+.tabs {
+  display: flex; gap: 4px;
+  padding: 18px 0 6px;
+  border-bottom: 1px solid var(--border);
+}
+.tab {
+  background: transparent; border: 0;
+  color: var(--text-3);
+  font-family: var(--font);
+  font-size: 14px; font-weight: 600;
+  padding: 10px 18px;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: all 0.18s;
+}
+.tab:hover { color: var(--text-1); }
+.tab.is-active { color: var(--primary); border-bottom-color: var(--primary); }
+
+.view { display: none; padding-top: 18px; }
+.view.is-active { display: block; }
+
+/* Cards & KPIs */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.kpi-card {
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  backdrop-filter: blur(var(--card-blur));
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.2s;
+}
+.kpi-card:hover { background: var(--card-hover); border-color: var(--border-strong); transform: translateY(-2px); }
+.kpi-card::after {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--accent) 0%, transparent 80%);
+}
+.kpi-card[data-color="0"] { --accent: var(--primary); }
+.kpi-card[data-color="1"] { --accent: var(--accent-1); }
+.kpi-card[data-color="2"] { --accent: var(--accent-2); }
+.kpi-card[data-color="3"] { --accent: var(--accent-3); }
+.kpi-card[data-color="4"] { --accent: var(--accent-5); }
+.kpi-label { font-size: 11.5px; color: var(--text-4); letter-spacing: 0.4px; margin-bottom: 10px; text-transform: uppercase; display: flex; align-items: center; gap: 8px; }
+.kpi-label select { text-transform: none; letter-spacing: 0; }
+.kpi-value { font-family: var(--font-num); font-size: 36px; font-weight: 700; letter-spacing: -1px; line-height: 1; color: var(--text-1); }
+.kpi-sub { font-size: 11.5px; color: var(--text-3); margin-top: 8px; display: flex; align-items: center; gap: 6px; }
+.kpi-sub strong { color: var(--accent); font-weight: 600; }
+
+.charts-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 18px; }
+.charts-row.full { grid-template-columns: 1fr; }
+.charts-row.triple { grid-template-columns: repeat(3, 1fr); }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  backdrop-filter: blur(var(--card-blur));
+  transition: all 0.2s;
+}
+.card-head {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  gap: 12px; margin-bottom: 16px;
+}
+.card-title { font-size: 14.5px; font-weight: 650; color: var(--text-1); letter-spacing: -0.2px; }
+.card-sub { font-size: 11.5px; color: var(--text-4); margin-top: 4px; }
+.card-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.referral-stars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  align-content: start;
+  min-height: 300px;
+}
+.referral-star-section {
+  border: 1px solid var(--border);
+  background: var(--card-soft);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  min-width: 0;
+}
+.referral-star-title {
+  display: flex; align-items: center; gap: 7px;
+  font-size: 12px; font-weight: 650; color: var(--text-2);
+  margin-bottom: 10px;
+}
+.referral-star-card {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+}
+.referral-star-card:first-of-type { border-top: 0; padding-top: 0; }
+.referral-avatar {
+  width: 36px; height: 36px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text-1); font-size: 12px; font-weight: 700;
+  background: linear-gradient(135deg, var(--primary-soft), rgba(255,255,255,0.08));
+  border: 1px solid var(--border-strong);
+}
+.referral-star-name {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  font-size: 13px; font-weight: 650; color: var(--text-1);
+}
+.referral-star-badge {
+  font-size: 10px; color: var(--primary);
+  border: 1px solid var(--border);
+  background: var(--primary-soft);
+  border-radius: 999px;
+  padding: 2px 7px;
+}
+.referral-star-metrics {
+  display: flex; flex-wrap: wrap; gap: 7px;
+  margin-top: 5px;
+  color: var(--text-4); font-size: 11px;
+}
+.referral-star-metrics strong { color: var(--text-2); font-family: var(--font-num); }
+.chip {
+  font-size: 10.5px; padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--primary-soft); color: var(--primary);
+  border: 1px solid var(--border); white-space: nowrap;
+}
+.chip.warn { background: rgba(248,113,113,0.12); color: var(--accent-4); }
+.chip.muted { background: transparent; color: var(--text-4); }
+
+.chart-box { width: 100%; height: 320px; }
+.chart-box-tall { height: 380px; }
+.chart-box-mini { height: 200px; }
+
+/* Channel table */
+.table-card { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 880px; }
+thead th {
+  padding: 11px 12px; text-align: right;
+  color: var(--text-4); font-weight: 600;
+  font-size: 10.5px; letter-spacing: 0.5px;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  vertical-align: bottom;
+}
+thead th:first-child { text-align: left; }
+thead th .formula {
+  display: block;
+  font-size: 9.5px;
+  color: var(--text-4);
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  margin-top: 2px;
+  opacity: 0.7;
+}
+tbody td {
+  padding: 12px;
+  text-align: right;
+  color: var(--text-2);
+  border-bottom: 1px solid rgba(255,255,255,0.025);
+}
+[data-theme="minimal"] tbody td { border-bottom: 1px solid #f0f0f0; }
+[data-theme="business"] tbody td { border-bottom: 1px solid rgba(212,175,55,0.08); }
+[data-theme="soft"] tbody td { border-bottom: 1px solid rgba(167,139,250,0.08); }
+tbody td:first-child { text-align: left; color: var(--text-1); font-weight: 600; }
+tbody td .num { font-family: var(--font-num); }
+tbody tr:hover { background: var(--card-hover); }
+tbody tr.is-highlight { background: var(--highlight-bg) !important; position: relative; }
+tbody tr.is-highlight td:first-child {
+  color: var(--highlight-text);
+  position: relative;
+  padding-left: 18px;
+}
+tbody tr.is-highlight td:first-child::before {
+  content: '';
+  position: absolute;
+  left: 6px; top: 50%; transform: translateY(-50%);
+  width: 4px; height: 24px;
+  background: var(--highlight-border);
+  border-radius: 999px;
+}
+.clickable {
+  cursor: pointer;
+  border-bottom: 1px dotted transparent;
+  transition: all 0.15s;
+}
+.clickable:hover {
+  color: var(--primary);
+  border-bottom-color: currentColor;
+}
+
+/* HR tab */
+.hr-toolbar {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 14px;
+  padding: 14px 16px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 18px;
+  backdrop-filter: blur(var(--card-blur));
+}
+.hr-toolbar-label { font-size: 12px; color: var(--text-3); }
+
+.hr-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.hr-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  backdrop-filter: blur(var(--card-blur));
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.hr-card:hover { background: var(--card-hover); border-color: var(--border-strong); transform: translateY(-2px); }
+.hr-card.is-expanded { border-color: var(--primary); background: var(--card-hover); }
+.hr-card.is-placeholder { opacity: 0.88; }
+.hr-head {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  gap: 10px; margin-bottom: 14px;
+}
+.hr-name { font-size: 15px; font-weight: 700; color: var(--text-1); }
+.hr-meta { font-size: 11px; color: var(--text-4); margin-top: 3px; }
+.hr-rank {
+  font-family: var(--font-num);
+  font-size: 11px; color: var(--text-4);
+  background: var(--primary-soft);
+  padding: 3px 8px; border-radius: 999px;
+}
+.hr-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.hr-kpi { text-align: center; padding: 6px 4px; }
+.hr-kpi-v { font-family: var(--font-num); font-size: 19px; font-weight: 700; color: var(--text-1); line-height: 1; }
+.hr-kpi-l { font-size: 10px; color: var(--text-4); margin-top: 5px; letter-spacing: 0.3px; }
+.hr-kpi-split { font-family: var(--font-num); font-size: 10px; color: var(--text-3); margin-top: 4px; line-height: 1.2; }
+.hr-kpi-split .s { color: var(--accent-1); }
+.hr-kpi-split .x { color: var(--accent-3); }
+.hr-kpi-split .clickable { cursor: pointer; }
+.hr-section { margin-top: 12px; }
+.hr-section-title { font-size: 11px; color: var(--text-4); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.4px; }
+
+.split-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.split-cell {
+  background: rgba(255,255,255,0.025);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  text-align: center;
+}
+[data-theme="minimal"] .split-cell { background: #f8f8f8; }
+.split-cell-l { font-size: 10px; color: var(--text-4); letter-spacing: 0.3px; text-transform: uppercase; margin-bottom: 4px; }
+.split-cell-v { font-family: var(--font-num); font-size: 16px; font-weight: 700; color: var(--text-1); }
+.split-cell-v .sub { font-size: 11px; color: var(--text-3); font-weight: 400; margin-left: 4px; }
+
+.funnel-step {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 11.5px;
+  margin-bottom: 5px;
+}
+.funnel-bar { flex: 1; height: 7px; background: rgba(255,255,255,0.055); border-radius: 999px; overflow: hidden; }
+[data-theme="minimal"] .funnel-bar { background: #f0f0f0; }
+[data-theme="business"] .funnel-bar { background: rgba(212,175,55,0.1); }
+[data-theme="soft"] .funnel-bar { background: rgba(167,139,250,0.12); }
+.funnel-fill { height: 100%; background: var(--primary); transition: width 0.4s; }
+.funnel-rate {
+  font-family: var(--font-num);
+  font-size: 11px;
+  min-width: 100px;
+  text-align: right;
+  color: var(--text-3);
+}
+.funnel-rate .arrow { font-size: 10px; margin-left: 4px; font-weight: 700; }
+.arrow-up { color: var(--accent-2); }
+.arrow-down { color: var(--accent-4); }
+.arrow-flat { color: var(--text-4); }
+
+.level-stack { display: flex; height: 14px; border-radius: 999px; overflow: hidden; background: var(--primary-soft); }
+.level-seg { height: 100%; min-width: 2px; transition: width 0.4s; }
+.level-legend { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; font-size: 10.5px; color: var(--text-3); }
+.level-legend-item { display: inline-flex; align-items: center; gap: 4px; }
+.level-legend-dot { width: 8px; height: 8px; border-radius: 2px; }
+
+.hr-detail {
+  margin-top: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+.hr-detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+/* Modal */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 50;
+  display: none;
+  align-items: center; justify-content: center;
+  padding: 24px;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(8px);
+}
+.modal-backdrop.is-open { display: flex; }
+.modal {
+  width: min(1040px, 100%);
+  max-height: 88vh;
+  background: var(--card);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  display: flex; flex-direction: column;
+  overflow: hidden;
+  backdrop-filter: blur(24px);
+}
+[data-theme="minimal"] .modal { background: #ffffff; }
+.modal-head {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  gap: 16px;
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.modal-title { font-size: 16.5px; font-weight: 700; color: var(--text-1); }
+.modal-sub { font-size: 12px; color: var(--text-4); margin-top: 5px; }
+.modal-close {
+  width: 32px; height: 32px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-2);
+  cursor: pointer;
+  font-size: 20px; line-height: 1;
+}
+.modal-close:hover { color: var(--text-1); border-color: var(--border-strong); }
+.modal-list { overflow: auto; padding: 4px 0; }
+.person-row {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) 120px 130px 110px 140px;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 24px;
+  border-bottom: 1px solid var(--border);
+  font-size: 12.5px;
+}
+.person-row:hover { background: var(--card-hover); }
+.person-name { color: var(--text-1); font-weight: 600; }
+.person-id { color: var(--text-4); font-size: 10.5px; margin-top: 3px; font-family: var(--font-num); }
+.person-cell { color: var(--text-2); }
+.person-link {
+  color: var(--primary);
+  text-decoration: none;
+  font-size: 11.5px;
+  border: 1px solid var(--border-strong);
+  background: var(--primary-soft);
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  text-align: center;
+}
+.person-link:hover { background: var(--primary); color: var(--bg); }
+[data-theme="minimal"] .person-link:hover { color: #ffffff; }
+.modal-empty { padding: 40px; text-align: center; color: var(--text-3); }
+
+/* HR detail page */
+.detail-back {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12.5px; color: var(--text-2);
+  border: 1px solid var(--border);
+  background: var(--card);
+  padding: 7px 14px;
+  border-radius: var(--radius-sm);
+  cursor: pointer; font-family: var(--font);
+  margin-bottom: 18px;
+  transition: all 0.18s;
+}
+.detail-back:hover { color: var(--text-1); border-color: var(--border-strong); }
+.detail-hero {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 18px; padding: 18px 24px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 18px;
+  backdrop-filter: blur(var(--card-blur));
+}
+.detail-name { font-size: 24px; font-weight: 700; letter-spacing: -0.6px; color: var(--text-1); }
+.detail-meta { font-size: 12.5px; color: var(--text-3); margin-top: 5px; }
+.detail-rank {
+  font-family: var(--font-num); font-size: 13px;
+  background: var(--primary-soft); color: var(--primary);
+  padding: 7px 14px; border-radius: 999px;
+  font-weight: 600;
+}
+.detail-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.detail-kpi {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  backdrop-filter: blur(var(--card-blur));
+  cursor: pointer;
+  transition: all 0.18s;
+}
+.detail-kpi:hover { background: var(--card-hover); border-color: var(--border-strong); }
+.detail-kpi-l { font-size: 11px; color: var(--text-4); letter-spacing: 0.4px; text-transform: uppercase; margin-bottom: 8px; }
+.detail-kpi-v { font-family: var(--font-num); font-size: 28px; font-weight: 700; color: var(--text-1); line-height: 1; }
+.detail-kpi-sub { font-size: 11px; color: var(--text-3); margin-top: 6px; font-family: var(--font-num); }
+
+.empty-state {
+  text-align: center;
+  padding: 50px 20px;
+  color: var(--text-3);
+  font-size: 13px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+.empty-state .em { font-size: 28px; margin-bottom: 8px; }
+
+.footer-note {
+  text-align: center; font-size: 11px; color: var(--text-4);
+  padding-top: 28px; margin-top: 28px;
+  border-top: 1px solid var(--border);
+}
+.footer-note code {
+  background: var(--primary-soft); color: var(--primary);
+  padding: 2px 6px; border-radius: 4px;
+}
+
+@media (max-width: 1180px) {
+  .kpi-grid, .charts-row, .charts-row.triple { grid-template-columns: repeat(2, 1fr); }
+  .referral-stars { grid-template-columns: 1fr; }
+  .hr-detail-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .wrap { padding: 0 14px 40px; }
+  .kpi-grid, .charts-row, .charts-row.triple { grid-template-columns: 1fr; }
+  .hr-grid { grid-template-columns: 1fr; }
+  .header { flex-direction: column; align-items: flex-start; }
+  .person-row { grid-template-columns: 1fr; gap: 4px; }
+  table { font-size: 11.5px; }
+}
+</style>
+</head>
+<body data-theme="glass">
+<div class="wrap">
+
+<header class="header">
+  <div class="header-left">
+    <div class="logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+        <circle cx="9" cy="7" r="4"/>
+        <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+      </svg>
+    </div>
+    <div>
+      <div class="header-title">招聘看板</div>
+      <div class="header-sub" id="headerSub">Recruiting Dashboard</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="badge"><span class="dot"></span><span id="updatedText">…</span></div>
+    <div class="badge" id="countBadge"><span class="dot" style="background: var(--accent-1)"></span><span>—</span></div>
+    <div class="theme-wrap">
+      <button class="theme-btn" id="themeBtn">🎨 风格 · 暗夜玻璃</button>
+      <div class="theme-menu" id="themeMenu"></div>
+    </div>
+  </div>
+</header>
+
+<div class="filters" id="filters">
+  <span class="filter-label">时间</span>
+  <select id="timeFilter">
+    <option value="lastWeek">近一周</option>
+    <option value="lastMonth">近一个月</option>
+    <option value="last3Months">近三个月</option>
+    <option value="lastHalfYear">近半年</option>
+    <option value="lastYear" selected>近一年</option>
+    <option value="thisMonth">本月</option>
+    <option value="thisYear">本年</option>
+    <option value="lastYearFull">去年</option>
+    <option value="custom">自定义</option>
+  </select>
+  <div class="custom-dates" id="customDates">
+    <input type="date" id="startDate"><span class="filter-label">至</span><input type="date" id="endDate">
+  </div>
+
+  <span class="filter-label">品牌</span>
+  <select id="businessFilter">
+    <option value="all">全部</option>
+    <option value="心动">心动</option>
+    <option value="TapTap">TapTap</option>
+    <option value="其他">其他</option>
+  </select>
+
+  <span class="filter-label">部门</span>
+  <select id="deptFilter"></select>
+
+  <span class="filter-label">渠道</span>
+  <select id="channelFilter">
+    <option value="all">全部</option>
+    <option value="内推">内推</option>
+    <option value="猎头">猎头</option>
+    <option value="第三方招聘网站">第三方招聘网站</option>
+    <option value="内部来源">内部来源</option>
+    <option value="外部推荐">外部推荐</option>
+    <option value="线下来源">线下来源</option>
+    <option value="实习生转正">实习生转正</option>
+    <option value="其他">其他</option>
+  </select>
+
+  <span class="filter-label">类型</span>
+  <select id="processFilter">
+    <option value="all">全部</option>
+    <option value="1">社招</option>
+    <option value="2">校招</option>
+  </select>
+
+  <span class="filter-label">Offer 口径</span>
+  <select id="offerScopeFilter">
+    <option value="offer">Offer 沟通</option>
+    <option value="offerSent">已发送 Offer</option>
+  </select>
+
+  <span class="filter-label">职级</span>
+  <div class="multi">
+    <button class="multi-btn" id="levelBtn" type="button">全部职级</button>
+    <div class="multi-panel" id="levelPanel"></div>
+  </div>
+
+  <span class="filter-label">负责人</span>
+  <div class="multi">
+    <button class="multi-btn" id="hrBtn" type="button">全部负责人</button>
+    <div class="multi-panel" id="hrPanel"></div>
+  </div>
+</div>
+
+<div class="tabs">
+  <button class="tab is-active" data-tab="overview" type="button">总览</button>
+  <button class="tab" data-tab="hr" type="button">HR 成果</button>
+  <button class="tab" data-tab="referral" type="button">内推分析</button>
+  <button class="tab" data-tab="yearly" type="button">年度对比</button>
+</div>
+
+<!-- 总览 -->
+<div class="view is-active" id="view-overview">
+  <details style="margin-bottom: 16px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 14px; font-size: 12px; color: var(--text-3); backdrop-filter: blur(var(--card-blur));">
+    <summary style="cursor: pointer; color: var(--text-2); font-weight: 600;">📐 指标计算说明 (点击展开)</summary>
+    <div style="margin-top: 10px; line-height: 1.7;">
+      <div><strong style="color: var(--text-2);">阶段定义</strong>(基于 application.stage 反推):</div>
+      <div style="margin-left: 12px; color: var(--text-4); font-size: 11.5px;">
+        · 投递 = 所有 application<br>
+        · 进入面试 = stage ∈ {面试, 笔试, Offer沟通, 待入职, 已入职}<br>
+        · Offer 沟通 = stage ∈ {Offer沟通, 待入职, 已入职}<br>
+        · 已发送 Offer = Offer 沟通且 offer_pending != true<br>
+        · 已入职 = stage = 已入职<br>
+        <em>(到达后续阶段的人也算经过前面阶段;不是当前 stage 的瞬时计数)</em>
+      </div>
+      <div style="margin-top: 8px;"><strong style="color: var(--text-2);">转化率公式</strong>:</div>
+      <div style="margin-left: 12px; color: var(--text-4); font-size: 11.5px;">
+        · 面试率 = 进入面试 ÷ 总投递<br>
+        · Offer 率 = 当前全局 Offer 口径 ÷ 进入面试<br>
+        · 入职率 = 已入职 ÷ 当前全局 Offer 口径<br>
+        · 占比 = 该渠道投递 ÷ 总投递<br>
+        · 入职占比 = 该渠道入职 ÷ 总入职
+      </div>
+      <div style="margin-top: 8px;"><strong style="color: var(--text-2);">HR 月均</strong>(基于当前时间筛选窗口):</div>
+      <div style="margin-left: 12px; color: var(--text-4); font-size: 11.5px;">
+        · 月均面试 = 该 HR 进入面试人数 ÷ 周期月数<br>
+        · 月均 Offer = 该 HR Offer 人数 ÷ 周期月数<br>
+        <em>(周期月数 = 时间窗口天数 ÷ 30)</em>
+      </div>
+      <div style="margin-top: 8px;"><strong style="color: var(--text-2);">基线对比(HR 卡 ▲▼)</strong>:</div>
+      <div style="margin-left: 12px; color: var(--text-4); font-size: 11.5px;">
+        · ▲ X.Xpp = 该 HR 转化率 比基线高 X.X 个百分点<br>
+        · ▼ X.Xpp = 比基线低<br>
+        · 基线可在 HR 成果页切换(全公司均值 / 同品牌 / 同部门 / 上一周期)
+      </div>
+    </div>
+  </details>
+  <div class="kpi-grid" id="overviewKpi"></div>
+  <div class="charts-row">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title">招聘漏斗</div>
+          <div class="card-sub">投递 → 进入面试 → Offer 沟通 → 已入职 · 累计计数(到达后续阶段的人也算"经过"前面阶段)</div>
+        </div>
+      </div>
+      <div id="funnelChart" class="chart-box chart-box-tall"></div>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title">渠道分布</div>
+          <div class="card-sub">按候选人来源</div>
+        </div>
+        <div class="card-actions">
+          <select class="mini-select" id="donutStage">
+            <option value="delivery">投递</option>
+            <option value="interview">进入面试</option>
+            <option value="offer">Offer</option>
+            <option value="onboard">已入职</option>
+          </select>
+        </div>
+      </div>
+      <div id="donutChart" class="chart-box chart-box-tall"></div>
+    </div>
+  </div>
+  <div class="charts-row full">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title">月度趋势</div>
+          <div class="card-sub">按月份</div>
+        </div>
+        <div class="card-actions">
+          <select class="mini-select" id="trendStage">
+            <option value="all" selected>全部阶段</option>
+            <option value="delivery">仅投递</option>
+            <option value="interview">仅进入面试</option>
+            <option value="offer">仅 Offer</option>
+            <option value="onboard">仅入职</option>
+          </select>
+        </div>
+      </div>
+      <div id="trendChart" class="chart-box"></div>
+    </div>
+  </div>
+  <div class="charts-row full">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title">各 HR 招聘成果</div>
+          <div class="card-sub">看每位 HR 在选定阶段的成果</div>
+        </div>
+        <div class="card-actions">
+          <select class="mini-select" id="hrChartStage">
+            <option value="delivery">投递</option>
+            <option value="interview" selected>面试</option>
+            <option value="offer">Offer</option>
+            <option value="onboard">入职</option>
+          </select>
+          <select class="mini-select" id="hrChartType">
+            <option value="all" selected>全部类型</option>
+            <option value="1">社招</option>
+            <option value="2">校招</option>
+          </select>
+        </div>
+      </div>
+      <div id="hrChartByHr" class="chart-box" style="height: 420px;"></div>
+    </div>
+  </div>
+  <div class="card table-card">
+    <div class="card-head">
+      <div>
+        <div class="card-title">渠道明细</div>
+        <div class="card-sub">点击任意数字查看候选人</div>
+      </div>
+    </div>
+    <table id="channelTable"></table>
+  </div>
+</div>
+
+<!-- HR 成果 -->
+<div class="view" id="view-hr">
+  <div class="hr-toolbar">
+    <span class="hr-toolbar-label">对比基线</span>
+    <select id="baselineSelector">
+      <option value="company-avg">全公司均值</option>
+      <option value="business-avg">同品牌均值</option>
+      <option value="dept-avg">同部门均值</option>
+      <option value="previous-period">去年同期(同 HR)</option>
+    </select>
+    <span class="hr-toolbar-label" style="margin-left: 12px">排序</span>
+    <select id="hrSort">
+      <option value="onboard">入职数</option>
+      <option value="offer">Offer 数</option>
+      <option value="delivery">投递处理量</option>
+      <option value="active_jobs">在招岗位数</option>
+      <option value="interview_rate">面试转化率</option>
+      <option value="monthly_interview">月均面试量</option>
+    </select>
+    <span class="chip" id="hrCount">—</span>
+    <span class="chip muted" id="hrPeriodTip">—</span>
+  </div>
+  <div id="hrEmptyState" class="empty-state" style="display:none">
+    <div class="em">🤷‍♀️</div>
+    <div>当前筛选条件下没有命中的 HR。</div>
+    <div style="margin-top: 6px; font-size: 11.5px; color: var(--text-4);">放宽 时间/品牌/部门/渠道 筛选试试。</div>
+  </div>
+  <div class="hr-grid" id="hrGrid"></div>
+  <div id="hrDetailPanel" style="display:none"></div>
+</div>
+
+<!-- 内推分析 -->
+<div class="view" id="view-referral">
+  <div class="kpi-grid" id="referralKpi"></div>
+  <div class="charts-row">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title">内推漏斗</div>
+          <div class="card-sub" id="referralFunnelSub">2026 全年累计</div>
+        </div>
+      </div>
+      <div id="referralFunnel" class="chart-box chart-box-tall"></div>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title">内推对全公司的贡献占比</div>
+          <div class="card-sub" id="referralCompareSub">当前筛选下: 内推达到阶段的人数 ÷ 全公司达到同阶段总人数</div>
+        </div>
+      </div>
+      <div id="referralCompare" class="chart-box chart-box-tall"></div>
+    </div>
+  </div>
+  <div class="charts-row full">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title">内推按月趋势</div>
+          <div class="card-sub">投递 / 进入面试 / 入职</div>
+        </div>
+      </div>
+      <div id="referralTrend" class="chart-box"></div>
+    </div>
+  </div>
+  <div class="charts-row">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title">年同比 (2026 vs 2025)</div>
+          <div class="card-sub" id="yoyYearSub">内推 投递 / 进面 / Offer / 入职 — 年度对比</div>
+        </div>
+      </div>
+      <div id="referralYoyYear" class="chart-box"></div>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title">月同比 (本期 vs 去年同期)</div>
+          <div class="card-sub" id="yoyMonthSub">按月份与去年同月对比</div>
+        </div>
+      </div>
+      <div id="referralYoyMonth" class="chart-box"></div>
+    </div>
+  </div>
+  <div class="charts-row full">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title">内推入职占比 历史趋势</div>
+          <div class="card-sub" id="referralOnboardShareSub">2023 / 2024 / 2025 历史 + 2026 实时 — 入职渠道内"内部推荐"的占比 · 鼠标 hover 看绝对数</div>
+        </div>
+      </div>
+      <div id="referralOnboardShareTrend" class="chart-box"></div>
+    </div>
+  </div>
+  <div class="charts-row full">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title">内推达人</div>
+          <div class="card-sub">新系统 + 旧系统 · 已排除一级部门负责人</div>
+        </div>
+      </div>
+      <div id="referralStars" class="chart-box referral-stars"></div>
+    </div>
+  </div>
+  <div class="charts-row">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title">内推 Offer 职级分布</div>
+          <div class="card-sub">拿到 Offer 的内推候选人按职级</div>
+        </div>
+      </div>
+      <div id="referralOfferLevel" class="chart-box chart-box-tall"></div>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title">内推按部门 / 品牌分布</div>
+          <div class="card-sub">点击数字看明细</div>
+        </div>
+      </div>
+      <table id="referralTable"></table>
+    </div>
+  </div>
+</div>
+
+<!-- 年度对比 -->
+<div class="view" id="view-yearly">
+  <details style="margin-bottom: 16px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 14px; font-size: 12px; color: var(--text-3); backdrop-filter: blur(var(--card-blur));">
+    <summary style="cursor: pointer; color: var(--text-2); font-weight: 600;">📅 数据说明 (点击展开)</summary>
+    <div style="margin-top: 10px; line-height: 1.7; color: var(--text-4); font-size: 11.5px;">
+      · 2023 / 2024 / 2025 年数据为旧招聘系统聚合数,2025-04 之前迁系统前的数据保留<br>
+      · HR 个人数据仅展示当前在职 HR(共 <span data-current-hr-count></span> 人),离职/转岗 HR 已剔除<br>
+      · 2026 数据为新系统飞书招聘 OpenAPI 实时拉取(自 2025-06 起,数据完整性逐月增加)<br>
+      · "年度对比" 不受顶部时间/品牌/渠道等筛选条件影响,展示固定历史聚合
+    </div>
+  </details>
+  <div class="kpi-grid" id="yearlyKpi"></div>
+  <div class="charts-row">
+    <div class="card">
+      <div class="card-head"><div><div class="card-title">3 年 Offer & 入职趋势</div><div class="card-sub">社招 / 实习生 拆分</div></div></div>
+      <div id="yearlyTrend" class="chart-box chart-box-tall"></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><div><div class="card-title">3 年人均 Offer 成本</div><div class="card-sub">社招 · 元/人</div></div></div>
+      <div id="yearlyCost" class="chart-box chart-box-tall"></div>
+    </div>
+  </div>
+  <div class="charts-row full">
+    <div class="card">
+      <div class="card-head"><div><div class="card-title">3 年入职渠道占比</div><div class="card-sub">按入职人数分布</div></div></div>
+      <div id="yearlyChannel" class="chart-box"></div>
+    </div>
+  </div>
+  <div class="charts-row">
+    <div class="card">
+      <div class="card-head"><div><div class="card-title">3 年 HR 月均工作量</div><div class="card-sub">月均面试量 / 月均 Offer 量</div></div></div>
+      <div id="yearlyEfficiency" class="chart-box"></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><div><div class="card-title">2 年转化口径对比</div><div class="card-sub">出 1 个 Offer 需要多少前置工作</div></div></div>
+      <div id="yearlyConversion" style="padding: 16px 4px;"></div>
+    </div>
+  </div>
+  <div class="card table-card" id="yearlyHrCard">
+    <div class="card-head">
+      <div><div class="card-title" id="yearlyHrTitle">HR 个人成绩对比(在职)</div><div class="card-sub">仅显示当前在职 <span data-current-hr-count></span> 名 HR · 离职/转岗已剔除</div></div>
+      <div class="card-actions">
+        <select class="mini-select" id="yearlyHrViewSel">
+          <option value="chart">图表</option>
+          <option value="table">表格</option>
+        </select>
+      </div>
+    </div>
+    <div id="yearlyHrBody"></div>
+  </div>
+</div>
+
+<div class="footer-note">
+  数据基于飞书招聘 OpenAPI · 历史数据(2023-2025)来自旧系统聚合
+</div>
+
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <div class="modal-title" id="modalTitle"></div>
+        <div class="modal-sub" id="modalSub"></div>
+      </div>
+      <button class="modal-close" id="modalClose">×</button>
+    </div>
+    <div class="modal-list" id="modalList"></div>
+  </div>
+</div>
+
+<script id="data" type="application/json">%DATA%</script>
+<script>
+'use strict';
+
+const THEMES = [
+  { id: 'glass',    name: '暗夜玻璃', color: '#818cf8', desc: '默认 · 极简毛玻璃' },
+  { id: 'cyber',    name: '科技感',   color: '#00ffd2', desc: '霓虹网格 · 等宽字' },
+  { id: 'minimal',  name: '简约',     color: '#000000', desc: '极简白 · 大留白' },
+  { id: 'business', name: '商务',     color: '#d4af37', desc: '深色 + 金 · 衬线字' },
+  { id: 'soft',     name: '柔和',     color: '#a78bfa', desc: '米白 + 浅紫 · 圆润' },
+];
+
+const INTERVIEW_STAGES = new Set(['面试', '笔试', 'Offer沟通', '待入职', '已入职']);
+const OFFER_STAGES = new Set(['Offer沟通', '待入职', '已入职']);
+const ONBOARD_STAGES = new Set(['已入职']);
+const SENIOR_LEVEL_PREFIX = '3-';  // "3 职级" = "3-x"
+
+const PAYLOAD = JSON.parse(document.getElementById('data').textContent);
+const ALL_RECORDS = PAYLOAD.records;
+const HR_META = PAYLOAD.hr_meta;
+const LEVEL_CANONICAL = PAYLOAD.level_canonical || [];
+const JOBS_COMPACT = PAYLOAD.jobs_compact || {};
+const DEPT_LEADERS = PAYLOAD.dept_leaders || {};
+const DEPT_LEADER_NAMES = new Set(Object.keys(DEPT_LEADERS));
+const NEW_SYSTEM_REFERRERS = PAYLOAD.new_system_referrers || [];
+const NEW_REFERRAL_BY_APP = new Map(NEW_SYSTEM_REFERRERS.map(r => [String(r.application_id || ''), r]));
+const NEW_REFERRAL_APP_IDS = new Set(NEW_SYSTEM_REFERRERS.map(r => String(r.application_id || '')).filter(Boolean));
+const CURRENT_HR_NAMES = new Set(Object.values(HR_META).map(m => m.name));
+const HISTORICAL_DATA = PAYLOAD.historical || {};
+const HISTORICAL_HR_COMBINED = HISTORICAL_DATA.hr_combined || {};
+const HISTORICAL_HR = HISTORICAL_DATA.hr_shehui || {};  // 兼容旧代码引用
+const HISTORICAL_REFERRAL_JOBS = HISTORICAL_DATA.referral_by_job || [];
+const HISTORICAL_REFERRAL_DETAIL = HISTORICAL_DATA.referral_detail || [];
+const HISTORICAL_REFERRERS_FULL = HISTORICAL_DATA.referrers_full || [];
+const HISTORICAL_META = HISTORICAL_DATA.meta || {};
+const HISTORICAL_PERIOD_LABEL = HISTORICAL_DATA.period_label || '历史';
+
+// 旧系统出现过但当前不在 HR_META 的 HR (离职/转岗) - 社招+校招合并
+const DEPARTED_HR_NAMES = Object.keys(HISTORICAL_HR_COMBINED).filter(n => !CURRENT_HR_NAMES.has(n));
+// 已离职 HR 用合成 meta(uid 用 departed:<name>)
+const DEPARTED_HR_META = {};
+DEPARTED_HR_NAMES.forEach(name => {
+  DEPARTED_HR_META['departed:' + name] = {
+    name,
+    is_departed: true,
+    active_jobs: 0,
+    active_jobs_shehui: 0,
+    active_jobs_xiaozhao: 0,
+    primary_dept: '已离职/转岗',
+    primary_business: '—',
+  };
+});
+// 合并: current + departed
+const ALL_HR_META = { ...HR_META, ...DEPARTED_HR_META };
+
+// 历史聚合数据(来自旧系统截图,2023-2025)。HR 个人数据只保留当前 15 个 HR,其他人剔除。
+const HISTORICAL = {
+  yearly: {
+    2023: { shehui_offer: 216, shehui_onboard: 190, shehui_cost: 3423, intern_offer: 253, intern_onboard: 226 },
+    2024: { shehui_offer: 320, shehui_onboard: 285, shehui_cost: 3746, intern_offer: 332, intern_onboard: 276 },
+    2025: { shehui_offer: 351, shehui_onboard: 263, shehui_cost: 3142, intern_offer: 405, intern_onboard: 297 },
+  },
+  // 入职渠道占比 (%)
+  channelShare: {
+    2023: { 猎头: 1, 招聘官网: 3, 内部推荐: 28, 外部招聘网站: 46, 其他: 22 },
+    2024: { 猎头: 1, 招聘官网: 4, 内部推荐: 20, 外部招聘网站: 39, 其他: 36 },
+    2025: { 猎头: 3, 招聘官网: 5, 内部推荐: 19, 外部招聘网站: 45, 其他: 28 },
+  },
+  // HR 月均工作量
+  hrEfficiency: {
+    2023: { interview: 35, offer: 5 },
+    2024: { interview: 37, offer: 7.7 },
+    2025: { interview: 54, offer: 8 },
+  },
+  // 转化口径
+  conversionRatio: {
+    2024: '平均推 9 简历 → 安排 5 面试 → 出 1 offer',
+    2025: '平均推 10 简历 → 安排 6.5 面试 → 出 1 offer',
+  },
+  // Demo historical HR offer data. Replace with your own aggregate data if needed.
+  hr2025_raw: {
+    shehui_offer: { 示例HR甲: 12, 示例HR乙: 8 },
+    intern_offer: { 示例HR甲: 6, 示例HR乙: 5 },
+  },
+};
+// 过滤 HR 数据:只保留当前在职(在 HR_META 中)
+function filterToCurrentHR(map) {
+  const out = {};
+  Object.entries(map).forEach(([name, v]) => { if (CURRENT_HR_NAMES.has(name)) out[name] = v; });
+  return out;
+}
+HISTORICAL.hr2025 = {
+  shehui_offer: filterToCurrentHR(HISTORICAL.hr2025_raw.shehui_offer),
+  intern_offer: filterToCurrentHR(HISTORICAL.hr2025_raw.intern_offer),
+};
+
+const STATE = {
+  time: 'lastYear',
+  timeRange: null,
+  business: 'all',
+  dept: 'all',
+  channel: 'all',
+  process: 'all',
+  levels: [],
+  recruiters: [],
+  baseline: 'company-avg',
+  hrSort: 'onboard',
+  expandedHR: null,
+  donutStage: 'delivery',
+  trendStage: 'all',
+  offerScope: localStorage.getItem('hire-offer-scope') || 'offer',
+  hrTrendStage: 'all',
+  hrChannelStage: 'delivery',
+  hrChartStage: 'interview',
+  hrChartType: 'all',
+  detailHR: null,
+  detailTrendStage: 'all',
+  detailChannelStage: 'delivery',
+  yearlyCompareYear: 2025,
+  yearlyHrViewMode: 'chart',
+  referralStarLimits: { level: 'default', onboard: 'default', total: 'default' },
+  theme: localStorage.getItem('hire-theme') || 'glass',
+};
+
+let echarts_instances = {};
+function disposeAllCharts() {
+  for (const k in echarts_instances) { try { echarts_instances[k].dispose(); } catch(e) {} }
+  echarts_instances = {};
+}
+function disposeChartsBy(prefix) {
+  for (const k in echarts_instances) {
+    if (k.startsWith(prefix)) { try { echarts_instances[k].dispose(); } catch(e) {} delete echarts_instances[k]; }
+  }
+}
+
+function fmtNum(n) { return n == null ? '-' : n.toLocaleString('zh-CN'); }
+function fmtPct(n, digits = 1) {
+  if (n == null || !isFinite(n)) return '-';
+  return (n * 100).toFixed(digits) + '%';
+}
+function fmtDate(unix) {
+  if (!unix) return '-';
+  const d = new Date(unix * 1000);
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+}
+function uniqSorted(arr) { return [...new Set(arr)].filter(Boolean).sort(); }
+function escapeHtml(s) {
+  if (s == null) return '';
+  return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+function cssVar(name) { return getComputedStyle(document.body).getPropertyValue(name).trim(); }
+
+function getTimeRange() {
+  const now = Date.now() / 1000;
+  const D = 86400;
+  switch (STATE.time) {
+    case 'lastWeek':      return [now - 7*D, now];
+    case 'lastMonth':     return [now - 30*D, now];
+    case 'last3Months':   return [now - 90*D, now];
+    case 'lastHalfYear':  return [now - 180*D, now];
+    case 'lastYear':      return [now - 365*D, now];
+    case 'thisMonth': {
+      const d = new Date(); d.setDate(1); d.setHours(0,0,0,0);
+      return [d.getTime()/1000, now];
+    }
+    case 'thisYear': {
+      const d = new Date(); d.setMonth(0,1); d.setHours(0,0,0,0);
+      return [d.getTime()/1000, now];
+    }
+    case 'lastYearFull': {
+      const start = new Date(); start.setFullYear(start.getFullYear()-1); start.setMonth(0,1); start.setHours(0,0,0,0);
+      const end = new Date(start); end.setFullYear(end.getFullYear()+1);
+      return [start.getTime()/1000, end.getTime()/1000];
+    }
+    case 'custom': return STATE.timeRange || [now - 365*D, now];
+    default: return [now - 365*D, now];
+  }
+}
+
+function periodMonths() {
+  // Preset → exact month mapping (avoids 365/30 = 12.17 weirdness)
+  const presetMonths = {
+    lastWeek: 0.25,
+    lastMonth: 1,
+    last3Months: 3,
+    lastHalfYear: 6,
+    lastYear: 12,
+    lastYearFull: 12,
+  };
+  if (presetMonths[STATE.time]) return presetMonths[STATE.time];
+  // thisMonth/thisYear/custom → calendar-based
+  const [t0, t1] = getTimeRange();
+  const d0 = new Date(t0 * 1000), d1 = new Date(t1 * 1000);
+  const months = (d1.getFullYear() - d0.getFullYear()) * 12 + (d1.getMonth() - d0.getMonth()) + (d1.getDate() - d0.getDate()) / 30;
+  return Math.max(0.25, months);
+}
+
+function getDeptDisplay(r) {
+  return r.dept_full_path || r.dept_l2_name || r.dept_leaf_name || '未设置';
+}
+
+function matchesDept(r, deptFilter) {
+  // 同一部门在旧/新系统命名不一致(如 B格猫 vs B格猫工作室),用包含匹配兜底
+  if (!deptFilter || deptFilter === 'all') return true;
+  const fields = [r.dept_l2_name, r.dept_leaf_name, r.dept_full_path, r.dept_l1_name].filter(Boolean);
+  return fields.some(v => v === deptFilter || v.includes(deptFilter) || deptFilter.includes(v));
+}
+
+function filterRecords(opts = {}) {
+  const eff = { ...STATE, ...opts };
+  const [t0, t1] = eff.timeOverride || getTimeRange();
+  return ALL_RECORDS.filter(r => {
+    if (r.create_time < t0 || r.create_time > t1) return false;
+    if (eff.levels && eff.levels.length && !(r.job_level_list || []).some(l => eff.levels.includes(l))) return false;
+    if (!matchesDept(r, eff.dept)) return false;
+    if (eff.channel !== 'all' && r.channel_category !== eff.channel) return false;
+    if (eff.process !== 'all' && String(r.process_type) !== String(eff.process)) return false;
+    if (eff.business !== 'all' && r.business_line !== eff.business) return false;
+    if (eff.recruiters && eff.recruiters.length && !eff.recruiters.includes(r.recruiter_user_id)) return false;
+    return true;
+  });
+}
+
+function reachedInterview(r) { return INTERVIEW_STAGES.has(r.stage); }
+function reachedOffer(r) { return OFFER_STAGES.has(r.stage); }                       // 沟通 OFFER (含未发)
+function reachedOfferSent(r) { return OFFER_STAGES.has(r.stage) && !r.offer_pending; } // 已发 OFFER
+function reachedOfferPending(r) { return OFFER_STAGES.has(r.stage) && r.offer_pending; }
+function reachedOnboard(r) { return ONBOARD_STAGES.has(r.stage); }
+function getOfferScope() { return STATE.offerScope === 'offerSent' ? 'offerSent' : 'offer'; }
+function offerScopeLabel(mode = getOfferScope()) { return mode === 'offerSent' ? '已发送 Offer' : 'Offer 沟通'; }
+function offerScopeShort(mode = getOfferScope()) { return mode === 'offerSent' ? '已发送' : 'Offer 沟通'; }
+function reachedOfferMetric(r, mode = getOfferScope()) { return mode === 'offerSent' ? reachedOfferSent(r) : reachedOffer(r); }
+function offerRateDenominatorLabel() { return '面试'; }
+function historicalOfferScopeLabel() { return HISTORICAL_META.offer_scope_label || '已发送 Offer'; }
+function processScopeLabel() {
+  if (STATE.process === '1') return '社招';
+  if (STATE.process === '2') return '校招';
+  return '全公司';
+}
+function historicalInternNote() {
+  const parts = [2023, 2024, 2025].map(y => {
+    const yy = HISTORICAL.yearly[y];
+    return yy ? `${y}: 实习/校招入职 ${yy.intern_onboard}` : '';
+  }).filter(Boolean);
+  return parts.length ? `历史聚合含实习/校招入职(${parts.join(' / ')}),但内推占比无法按社校拆分` : '';
+}
+
+function stageFilter(stage) {
+  switch (stage) {
+    case 'interview': return reachedInterview;
+    case 'offer': return reachedOfferMetric;
+    case 'onboard': return reachedOnboard;
+    case 'delivery':
+    default: return () => true;
+  }
+}
+
+function computeFunnel(rs, mode = getOfferScope()) {
+  const delivery = rs.length;
+  const interview = rs.filter(reachedInterview).length;
+  const offerAll = rs.filter(reachedOffer).length;        // 沟通 OFFER 含未发送
+  const offerSent = rs.filter(reachedOfferSent).length;    // 已发送 OFFER
+  const offerPending = offerAll - offerSent;
+  const offer = mode === 'offerSent' ? offerSent : offerAll;
+  const onboard = rs.filter(reachedOnboard).length;
+  return {
+    delivery, interview, offer, offerAll, offerSent, offerPending, onboard,
+    interviewRate: delivery ? interview/delivery : 0,
+    offerRate: interview ? offer/interview : 0,
+    onboardRate: offer ? onboard/offer : 0,
+    overallRate: delivery ? onboard/delivery : 0,
+  };
+}
+
+function isSeniorLevel(level) {
+  return level && level.startsWith(SENIOR_LEVEL_PREFIX);
+}
+function recordHasSenior(r) {
+  return (r.job_level_list || []).some(isSeniorLevel);
+}
+
+function computeHRMetrics(rs, meta) {
+  const f = computeFunnel(rs);
+  const months = periodMonths();
+  const offerRS = rs.filter(reachedOfferMetric);
+  const onboardRS = rs.filter(reachedOnboard);
+  const interviewRS = rs.filter(reachedInterview);
+  const shehui = r => r.process_type === 1;
+  const xiaozhao = r => r.process_type === 2;
+  return {
+    ...f,
+    delivery_shehui: rs.filter(shehui).length,
+    delivery_xiaozhao: rs.filter(xiaozhao).length,
+    interview_shehui: interviewRS.filter(shehui).length,
+    interview_xiaozhao: interviewRS.filter(xiaozhao).length,
+    offer_total: offerRS.length,
+    offer_shehui: offerRS.filter(shehui).length,
+    offer_xiaozhao: offerRS.filter(xiaozhao).length,
+    offer_senior: offerRS.filter(recordHasSenior).length,
+    onboard_shehui: onboardRS.filter(shehui).length,
+    onboard_xiaozhao: onboardRS.filter(xiaozhao).length,
+    onboard_senior: onboardRS.filter(recordHasSenior).length,
+    monthly_interview: interviewRS.length / months,
+    monthly_offer: offerRS.length / months,
+    monthly_interview_shehui: interviewRS.filter(shehui).length / months,
+    monthly_interview_xiaozhao: interviewRS.filter(xiaozhao).length / months,
+    active_jobs: meta ? meta.active_jobs : 0,
+    active_jobs_shehui: meta ? (meta.active_jobs_shehui || 0) : 0,
+    active_jobs_xiaozhao: meta ? (meta.active_jobs_xiaozhao || 0) : 0,
+  };
+}
+
+function levelDistribution(rs) {
+  const c = {};
+  rs.forEach(r => {
+    (r.job_level_list || ['未设置']).forEach(l => c[l] = (c[l]||0) + 1);
+  });
+  return c;
+}
+function offerLevelDistribution(rs) {
+  return levelDistribution(rs.filter(reachedOfferMetric));
+}
+
+// ========== Filter controls ==========
+function buildFilterControls() {
+  // 去重大部门 — 把 "B格猫" / "B格猫工作室" / "B格猫工作室/RO项目组" 归一为最短前缀
+  const allDeptNames = new Set();
+  ALL_RECORDS.forEach(r => {
+    [r.dept_l2_name, r.dept_leaf_name, r.dept_full_path, r.dept_l1_name].forEach(v => {
+      if (!v) return;
+      // 取斜杠前的第一段 (即"二级部门")
+      const top = v.split('/')[0];
+      allDeptNames.add(top);
+    });
+  });
+  // 合并子串: 如"B格猫" 和 "B格猫工作室",保留更短的
+  const depts = [];
+  const arr = [...allDeptNames].sort();
+  arr.forEach(name => {
+    // 找有没有更短的已存在(name 包含 较短的)
+    const shorter = depts.find(d => name.includes(d) && d.length < name.length);
+    if (!shorter) depts.push(name);
+    // 反向: 已 push 的可能比 name 长,如果 name 是其前缀就替换
+    const longerIdx = depts.findIndex(d => d.includes(name) && d.length > name.length);
+    if (longerIdx >= 0 && depts[longerIdx] !== name) depts[longerIdx] = name;
+  });
+  depts.sort();
+  const deptSel = document.getElementById('deptFilter');
+  deptSel.innerHTML = '<option value="all">全部部门</option>' +
+    depts.map(d => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`).join('');
+
+  const dataLevels = uniqSorted(ALL_RECORDS.flatMap(r => r.job_level_list || []));
+  const canonical = LEVEL_CANONICAL.length ? LEVEL_CANONICAL : dataLevels;
+  const levels = [...canonical, ...dataLevels.filter(l => !canonical.includes(l))];
+  const levelPanel = document.getElementById('levelPanel');
+  levelPanel.innerHTML = `
+    <div class="multi-actions">
+      <button class="multi-action-btn" data-act="all">全选</button>
+      <button class="multi-action-btn" data-act="clear">清空</button>
+      <button class="multi-action-btn" data-act="senior">3 职级</button>
+      <button class="multi-action-btn" data-act="close" style="margin-left:auto">关闭</button>
+    </div>
+  ` + levels.map(l => `
+    <label class="multi-item"><input type="checkbox" value="${escapeHtml(l)}"> ${escapeHtml(l)}</label>
+  `).join('');
+
+  const hrs = Object.entries(HR_META).sort((a,b) => b[1].active_jobs - a[1].active_jobs);
+  const hrPanel = document.getElementById('hrPanel');
+  hrPanel.innerHTML = `
+    <div class="multi-actions">
+      <button class="multi-action-btn" data-act="all">全选</button>
+      <button class="multi-action-btn" data-act="clear">清空</button>
+      <button class="multi-action-btn" data-act="close" style="margin-left:auto">关闭</button>
+    </div>
+  ` + hrs.map(([uid, m]) => `
+    <label class="multi-item"><input type="checkbox" value="${uid}"> ${escapeHtml(m.name)}</label>
+  `).join('');
+}
+
+function bindFilters() {
+  const offerScopeSel = document.getElementById('offerScopeFilter');
+  if (offerScopeSel) {
+    if (!['offer', 'offerSent'].includes(STATE.offerScope)) STATE.offerScope = 'offer';
+    offerScopeSel.value = STATE.offerScope;
+    offerScopeSel.addEventListener('change', e => {
+      STATE.offerScope = e.target.value === 'offerSent' ? 'offerSent' : 'offer';
+      localStorage.setItem('hire-offer-scope', STATE.offerScope);
+      renderAll();
+    });
+  }
+  document.getElementById('timeFilter').addEventListener('change', e => {
+    STATE.time = e.target.value;
+    document.getElementById('customDates').classList.toggle('is-open', STATE.time === 'custom');
+    renderAll();
+  });
+  ['startDate','endDate'].forEach(id => {
+    document.getElementById(id).addEventListener('change', () => {
+      const s = document.getElementById('startDate').value;
+      const e = document.getElementById('endDate').value;
+      if (s && e) {
+        STATE.timeRange = [new Date(s).getTime()/1000, new Date(e).getTime()/1000 + 86400];
+        renderAll();
+      }
+    });
+  });
+  ['business','dept','channel','process'].forEach(k => {
+    document.getElementById(k + 'Filter').addEventListener('change', e => {
+      STATE[k] = e.target.value;
+      renderAll();
+    });
+  });
+
+  // Multi: level — DO NOT close on item click; only close on action btn or outside
+  const levelBtn = document.getElementById('levelBtn');
+  const levelPanel = document.getElementById('levelPanel');
+  levelBtn.addEventListener('click', e => {
+    e.stopPropagation();
+    levelPanel.classList.toggle('is-open');
+    document.getElementById('hrPanel').classList.remove('is-open');
+    document.getElementById('themeMenu').classList.remove('is-open');
+  });
+  levelPanel.addEventListener('click', e => e.stopPropagation());
+  levelPanel.addEventListener('change', () => {
+    const cbs = levelPanel.querySelectorAll('input[type=checkbox]');
+    STATE.levels = [...cbs].filter(c => c.checked).map(c => c.value);
+    levelBtn.textContent = STATE.levels.length ? `职级: ${STATE.levels.length} 项` : '全部职级';
+    renderAll();
+  });
+  levelPanel.querySelectorAll('.multi-action-btn').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      const act = btn.dataset.act;
+      const cbs = levelPanel.querySelectorAll('input[type=checkbox]');
+      if (act === 'all') cbs.forEach(c => c.checked = true);
+      if (act === 'clear') cbs.forEach(c => c.checked = false);
+      if (act === 'senior') cbs.forEach(c => c.checked = isSeniorLevel(c.value));
+      if (act === 'close') { levelPanel.classList.remove('is-open'); return; }
+      STATE.levels = [...cbs].filter(c => c.checked).map(c => c.value);
+      levelBtn.textContent = STATE.levels.length ? `职级: ${STATE.levels.length} 项` : '全部职级';
+      renderAll();
+    });
+  });
+
+  // Multi: HR — same pattern
+  const hrBtn = document.getElementById('hrBtn');
+  const hrPanel = document.getElementById('hrPanel');
+  hrBtn.addEventListener('click', e => {
+    e.stopPropagation();
+    hrPanel.classList.toggle('is-open');
+    levelPanel.classList.remove('is-open');
+    document.getElementById('themeMenu').classList.remove('is-open');
+  });
+  hrPanel.addEventListener('click', e => e.stopPropagation());
+  hrPanel.addEventListener('change', () => {
+    const cbs = hrPanel.querySelectorAll('input[type=checkbox]');
+    STATE.recruiters = [...cbs].filter(c => c.checked).map(c => c.value);
+    hrBtn.textContent = STATE.recruiters.length ? `负责人: ${STATE.recruiters.length} 项` : '全部负责人';
+    renderAll();
+  });
+  hrPanel.querySelectorAll('.multi-action-btn').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      const act = btn.dataset.act;
+      const cbs = hrPanel.querySelectorAll('input[type=checkbox]');
+      if (act === 'all') cbs.forEach(c => c.checked = true);
+      if (act === 'clear') cbs.forEach(c => c.checked = false);
+      if (act === 'close') { hrPanel.classList.remove('is-open'); return; }
+      STATE.recruiters = [...cbs].filter(c => c.checked).map(c => c.value);
+      hrBtn.textContent = STATE.recruiters.length ? `负责人: ${STATE.recruiters.length} 项` : '全部负责人';
+      renderAll();
+    });
+  });
+
+  document.addEventListener('click', () => {
+    levelPanel.classList.remove('is-open');
+    hrPanel.classList.remove('is-open');
+    document.getElementById('themeMenu').classList.remove('is-open');
+  });
+
+  document.getElementById('baselineSelector').addEventListener('change', e => { STATE.baseline = e.target.value; renderHRTab(); });
+  document.getElementById('hrSort').addEventListener('change', e => { STATE.hrSort = e.target.value; renderHRTab(); });
+  document.getElementById('donutStage').addEventListener('change', e => { STATE.donutStage = e.target.value; renderDonut(); });
+  document.getElementById('trendStage').addEventListener('change', e => { STATE.trendStage = e.target.value; renderTrend(); });
+  document.getElementById('hrChartStage').addEventListener('change', e => { STATE.hrChartStage = e.target.value; renderHrChart(); });
+  document.getElementById('hrChartType').addEventListener('change', e => { STATE.hrChartType = e.target.value; renderHrChart(); });
+  const ycs = document.getElementById('yearlyCompareSel');
+  if (ycs) ycs.addEventListener('change', e => { STATE.yearlyCompareYear = +e.target.value; renderYearlyTab(); });
+  const yhvs = document.getElementById('yearlyHrViewSel');
+  if (yhvs) yhvs.addEventListener('change', e => { STATE.yearlyHrViewMode = e.target.value; renderYearlyTab(); });
+
+  document.querySelectorAll('.tab').forEach(t => {
+    t.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(x => x.classList.remove('is-active'));
+      t.classList.add('is-active');
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('is-active'));
+      document.getElementById('view-' + t.dataset.tab).classList.add('is-active');
+      if (t.dataset.tab === 'referral') renderReferralTab();
+      if (t.dataset.tab === 'yearly') renderYearlyTab();
+      setTimeout(() => {
+        for (const k in echarts_instances) { try { echarts_instances[k].resize(); } catch(e) {} }
+      }, 50);
+    });
+  });
+}
+
+function buildThemeMenu() {
+  const menu = document.getElementById('themeMenu');
+  menu.innerHTML = THEMES.map(t => `
+    <div class="theme-item ${t.id === STATE.theme ? 'is-active' : ''}" data-theme="${t.id}">
+      <div class="theme-swatch" style="background: ${t.color}"></div>
+      <div>
+        <div>${t.name}</div>
+        <div style="font-size: 10.5px; color: var(--text-4); margin-top: 2px;">${t.desc}</div>
+      </div>
+    </div>
+  `).join('');
+  menu.querySelectorAll('.theme-item').forEach(item => {
+    item.addEventListener('click', () => {
+      applyTheme(item.dataset.theme);
+      buildThemeMenu();
+      renderAll();
+    });
+  });
+}
+function applyTheme(id) {
+  STATE.theme = id;
+  document.body.setAttribute('data-theme', id);
+  localStorage.setItem('hire-theme', id);
+  const t = THEMES.find(x => x.id === id) || THEMES[0];
+  document.getElementById('themeBtn').textContent = '🎨 风格 · ' + t.name;
+}
+
+// ========== Render ==========
+function renderAll() {
+  disposeAllCharts();
+  const rs = filterRecords();
+  document.getElementById('countBadge').innerHTML = `<span class="dot" style="background: var(--accent-1)"></span><span>当前命中 ${fmtNum(rs.length)} 条</span>`;
+  renderOverview(rs);
+  renderHRTab();
+  const activeTab = document.querySelector('.tab.is-active').dataset.tab;
+  if (activeTab === 'referral') renderReferralTab();
+  if (activeTab === 'yearly') renderYearlyTab();
+}
+
+function renderOverview(rs) {
+  const f = computeFunnel(rs);
+  const offerKpiLabel = offerScopeLabel();
+  const offerKpiValue = f.offer;
+  const offerKpiRate = f.interview ? offerKpiValue / f.interview : 0;
+  const offerKpiSubLabel = getOfferScope() === 'offerSent' ? '已发 Offer 率' : 'Offer 沟通率';
+  const offerKpiFormulaName = getOfferScope() === 'offerSent' ? '已发 Offer' : 'Offer 沟通';
+  const kpis = [
+    { label: '总投递', value: f.delivery, sub: '当前筛选条件', filterFn: () => rs, color: 0 },
+    { label: '进入面试', value: f.interview, sub: `面试率 <strong>${fmtPct(f.interviewRate)}</strong> <span style="color:var(--text-4)">= 进面÷投递</span>`, filterFn: () => rs.filter(reachedInterview), color: 1 },
+    {
+      label: offerKpiLabel,
+      value: offerKpiValue,
+      sub: `${offerKpiSubLabel} <strong>${fmtPct(offerKpiRate)}</strong> <span style="color:var(--text-4)">= ${offerKpiFormulaName} ÷ 面试</span>`,
+      filterFn: () => rs.filter(reachedOfferMetric), color: 2,
+    },
+    { label: '已入职', value: f.onboard, sub: `入职率 <strong>${fmtPct(f.onboardRate)}</strong> <span style="color:var(--text-4)">= 入职÷Offer</span>`, filterFn: () => rs.filter(reachedOnboard), color: 3 },
+  ];
+  const grid = document.getElementById('overviewKpi');
+  grid.innerHTML = kpis.map((k, i) => `
+    <div class="kpi-card" data-color="${k.color}" data-i="${i}">
+      <div class="kpi-label">${k.label}</div>
+      <div class="kpi-value">${fmtNum(k.value)}</div>
+      <div class="kpi-sub">${k.sub}</div>
+    </div>
+  `).join('');
+  grid.querySelectorAll('.kpi-card').forEach(c => {
+    c.addEventListener('click', () => {
+      const i = +c.dataset.i;
+      openDrill(kpis[i].filterFn(), i === 2 ? offerKpiLabel : kpis[i].label, kpis[i].value);
+    });
+  });
+  renderFunnel(f);
+  renderDonut();
+  renderTrend();
+  renderHrChart();
+  renderChannelTable(rs);
+}
+
+function renderHrChart() {
+  const rs = filterRecords();
+  const stageFn = stageFilter(STATE.hrChartStage);
+  const typeOK = r => STATE.hrChartType === 'all' || String(r.process_type) === String(STATE.hrChartType);
+  const matched = rs.filter(r => stageFn(r) && typeOK(r));
+  disposeChartsBy('hrChart');
+  const el = document.getElementById('hrChartByHr');
+  if (!matched.length) {
+    el.innerHTML = '<div class="empty-state"><div class="em">📊</div><div>当前筛选下无数据</div></div>';
+    return;
+  }
+  el.innerHTML = '';
+
+  // Group by HR + by 社/校
+  const byHR = {};
+  matched.forEach(r => {
+    const name = (ALL_HR_META[r.recruiter_user_id] || HR_META[r.recruiter_user_id] || {}).name || '未指派';
+    if (!byHR[name]) byHR[name] = { shehui: 0, xiaozhao: 0, other: 0, total: 0 };
+    if (r.process_type === 1) byHR[name].shehui++;
+    else if (r.process_type === 2) byHR[name].xiaozhao++;
+    else byHR[name].other++;
+    byHR[name].total++;
+  });
+  // 离职 HR 放最底部(不参与正常排序),在职按 total 升序(echarts 横向 bar bottom-up,所以升序 = 大的在顶部)
+  const inJob = [], departed = [];
+  Object.entries(byHR).forEach(e => {
+    if (CURRENT_HR_NAMES.has(e[0])) inJob.push(e);
+    else departed.push(e);
+  });
+  inJob.sort((a,b) => a[1].total - b[1].total);
+  departed.sort((a,b) => a[1].total - b[1].total);
+  const sorted = [...departed, ...inJob];  // departed 在数据数组开头 = 图表底部
+  const names = sorted.map(x => x[0]);
+  const sheVals = sorted.map(x => x[1].shehui);
+  const xzVals = sorted.map(x => x[1].xiaozhao);
+  const otherVals = sorted.map(x => x[1].other);
+  const departedSet = new Set(departed.map(x => x[0]));
+
+  const chart = echarts.init(el, null, { renderer: 'svg' });
+  echarts_instances.hrChart = chart;
+  const txt = cssVar('--text-2');
+  const grid2 = cssVar('--border');
+  const stageLabels = { delivery: '投递', interview: '面试', offer: offerScopeLabel(), onboard: '入职' };
+  const stageLabel = stageLabels[STATE.hrChartStage];
+
+  // 决定 series 模式: 全部 → 堆叠社/校;否则单系列
+  let series;
+  if (STATE.hrChartType === 'all') {
+    series = [
+      { name: '社招', type: 'bar', stack: 'total', barMaxWidth: 22, itemStyle: { color: cssVar('--accent-1') }, data: sheVals, label: { show: true, color: '#fff', fontSize: 10.5, formatter: p => p.value >= 1 ? p.value : '' } },
+      { name: '校招', type: 'bar', stack: 'total', barMaxWidth: 22, itemStyle: { color: cssVar('--accent-3') }, data: xzVals, label: { show: true, color: '#fff', fontSize: 10.5, formatter: p => p.value >= 1 ? p.value : '' } },
+    ];
+    if (otherVals.some(v => v > 0)) {
+      series.push({ name: '其他', type: 'bar', stack: 'total', barMaxWidth: 22, itemStyle: { color: cssVar('--text-4') }, data: otherVals, label: { show: true, color: '#fff', fontSize: 10.5, formatter: p => p.value >= 1 ? p.value : '' } });
+    }
+    // 合计 label 显示在最右
+    series[series.length - 1].label = {
+      ...(series[series.length - 1].label || {}),
+      formatter: function(p) {
+        const i = p.dataIndex;
+        return sorted[i][1].total;
+      },
+      position: 'right', color: txt, fontSize: 11, fontWeight: 700,
+    };
+  } else {
+    const isShe = STATE.hrChartType === '1';
+    series = [{
+      name: isShe ? '社招' : '校招',
+      type: 'bar', barMaxWidth: 22,
+      itemStyle: { color: isShe ? cssVar('--accent-1') : cssVar('--accent-3'), borderRadius: [0, 4, 4, 0] },
+      data: isShe ? sheVals : xzVals,
+      label: { show: true, position: 'right', color: txt, fontSize: 11 },
+    }];
+  }
+
+  chart.setOption({
+    backgroundColor: 'transparent',
+    tooltip: {
+      trigger: 'axis', axisPointer: { type: 'shadow' },
+      formatter: function(p) {
+        const i = p[0].dataIndex;
+        const d = sorted[i][1];
+        let html = `${sorted[i][0]} · ${stageLabel}<br/>`;
+        p.forEach(x => { if (x.value > 0) html += `${x.marker} ${x.seriesName}: <strong>${x.value}</strong><br/>`; });
+        if (STATE.hrChartType === 'all') html += `<div style="border-top:1px solid #444; margin-top:4px; padding-top:4px;">合计: <strong>${d.total}</strong></div>`;
+        return html;
+      },
+    },
+    legend: STATE.hrChartType === 'all' ? { textStyle: { color: txt }, top: 0, right: 0 } : { show: false },
+    grid: { left: 90, right: 50, top: STATE.hrChartType === 'all' ? 30 : 14, bottom: 30 },
+    xAxis: { type: 'value', axisLine: { show: false }, axisLabel: { color: txt }, splitLine: { lineStyle: { color: grid2, type: 'dashed' } } },
+    yAxis: {
+      type: 'category', data: names,
+      axisLine: { show: false }, axisTick: { show: false },
+      axisLabel: {
+        color: txt, fontSize: 11.5,
+        formatter: v => departedSet.has(v) ? `{dep|${v}} {tag|已离职}` : v,
+        rich: {
+          dep: { color: cssVar('--text-4'), fontSize: 11.5 },
+          tag: { color: cssVar('--accent-4'), fontSize: 9.5, padding: [1, 4], borderRadius: 3, backgroundColor: 'rgba(248,113,113,0.15)', borderColor: 'rgba(248,113,113,0.4)', borderWidth: 1 },
+        },
+      },
+    },
+    series,
+  });
+  chart.on('click', params => {
+    const name = params.name;
+    const uid = Object.entries(ALL_HR_META).find(([_, m]) => m.name === name)?.[0];
+    if (!uid) return;
+    let list = matched.filter(r => r.recruiter_user_id === uid);
+    let label = `${name} · ${stageLabel}`;
+    // If clicked on a specific series, filter further
+    if (params.seriesName === '社招') { list = list.filter(r => r.process_type === 1); label += ' · 社招'; }
+    else if (params.seriesName === '校招') { list = list.filter(r => r.process_type === 2); label += ' · 校招'; }
+    openDrill(list, label, list.length);
+  });
+}
+
+function renderFunnel(f) {
+  const el = document.getElementById('funnelChart');
+  const c = echarts.init(el, null, { renderer: 'svg' });
+  echarts_instances.funnel = c;
+  const txt = cssVar('--text-2');
+  c.setOption({
+    backgroundColor: 'transparent',
+    tooltip: { trigger: 'item', formatter: '{b}<br/>{c} ({d}%)' },
+    series: [{
+      name: '招聘漏斗',
+      type: 'funnel',
+      left: '12%', top: '8%', bottom: '5%', width: '76%',
+      minSize: '20%', maxSize: '100%',
+      sort: 'descending', gap: 3,
+      label: { formatter: '{b}\n{c}', color: txt, fontSize: 13, fontWeight: 600 },
+      labelLine: { length: 12, lineStyle: { color: txt } },
+      itemStyle: { borderColor: 'transparent', borderWidth: 0 },
+      data: [
+        { value: f.delivery, name: '投递', itemStyle: { color: cssVar('--primary') } },
+        { value: f.interview, name: '进入面试', itemStyle: { color: cssVar('--accent-1') } },
+        { value: f.offer, name: offerScopeLabel(), itemStyle: { color: cssVar('--accent-2') } },
+        { value: f.onboard, name: '已入职', itemStyle: { color: cssVar('--accent-3') } },
+      ],
+    }],
+  });
+  c.on('click', params => {
+    const rs = filterRecords();
+    const stepMap = {
+      '投递': [rs, '总览 · 投递'],
+      '进入面试': [rs.filter(reachedInterview), '总览 · 进入面试'],
+      [offerScopeLabel()]: [rs.filter(reachedOfferMetric), `总览 · ${offerScopeLabel()}`],
+      '已入职': [rs.filter(reachedOnboard), '总览 · 已入职'],
+    };
+    const item = stepMap[params.name];
+    if (item) openDrill(item[0], item[1], item[0].length);
+  });
+}
+
+function renderDonut() {
+  const rs = filterRecords().filter(stageFilter(STATE.donutStage));
+  disposeChartsBy('donut');
+  if (!rs.length) {
+    document.getElementById('donutChart').innerHTML = '<div class="empty-state"><div class="em">📊</div><div>当前阶段下无数据</div></div>';
+    return;
+  }
+  document.getElementById('donutChart').innerHTML = '';
+  const counts = {};
+  rs.forEach(r => { counts[r.channel_category] = (counts[r.channel_category]||0) + 1; });
+  const data = Object.entries(counts).map(([name, value]) => ({ name, value })).sort((a,b) => b.value - a.value);
+  const c = echarts.init(document.getElementById('donutChart'), null, { renderer: 'svg' });
+  echarts_instances.donut = c;
+  const txt = cssVar('--text-2');
+  const colors = ['--primary','--accent-1','--accent-2','--accent-3','--accent-4','--accent-5','#0ea5e9','#f97316'].map(v => v.startsWith('--') ? cssVar(v) : v);
+  c.setOption({
+    backgroundColor: 'transparent',
+    color: colors,
+    tooltip: { trigger: 'item', formatter: '{b}: {c} ({d}%)' },
+    legend: { bottom: '0%', left: 'center', textStyle: { color: txt, fontSize: 11 }, itemWidth: 10, itemHeight: 10, icon: 'circle' },
+    series: [{
+      type: 'pie',
+      radius: ['48%', '74%'],
+      center: ['50%', '42%'],
+      avoidLabelOverlap: true,
+      label: {
+        show: true,
+        position: 'outside',
+        color: txt,
+        fontSize: 11.5,
+        formatter: params => params.percent >= 1 ? `${params.name}\n${params.percent.toFixed(1)}%` : '',
+      },
+      labelLine: { show: true, length: 8, length2: 10, lineStyle: { color: cssVar('--text-4') } },
+      itemStyle: { borderColor: cssVar('--bg'), borderWidth: 2 },
+      data,
+    }],
+  });
+  c.on('click', params => {
+    if (!params || !params.name) return;
+    openDrill(rs.filter(r => r.channel_category === params.name), `渠道:${params.name} · ${stageLabel(STATE.donutStage)}`, params.value);
+  });
+}
+
+function stageLabel(s) {
+  return { delivery: '投递', interview: '进入面试', offer: offerScopeLabel(), onboard: '已入职', all: '全部阶段' }[s] || s;
+}
+
+function renderTrend() {
+  const rs = filterRecords();
+  disposeChartsBy('trend');
+  document.getElementById('trendChart').innerHTML = '';
+  const months = {};
+  rs.forEach(r => {
+    const d = new Date(r.create_time * 1000);
+    const m = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0');
+    if (!months[m]) months[m] = { delivery: 0, interview: 0, offer: 0, onboard: 0 };
+    months[m].delivery++;
+    if (reachedInterview(r)) months[m].interview++;
+    if (reachedOfferMetric(r)) months[m].offer++;
+    if (reachedOnboard(r)) months[m].onboard++;
+  });
+  const keys = Object.keys(months).sort();
+  const series = [];
+  const cs = v => cssVar(v);
+  const showAll = STATE.trendStage === 'all';
+  function addLine(key, name, color, bold) {
+    series.push({
+      name, type: 'line', smooth: true,
+      data: keys.map(k => months[k][key]),
+      lineStyle: { width: bold ? 3 : 2.5, color },
+      itemStyle: { color },
+      areaStyle: key === 'delivery' && showAll ? { color, opacity: 0.08 } : undefined,
+      symbolSize: bold ? 9 : 6,
+    });
+  }
+  if (showAll || STATE.trendStage === 'delivery') addLine('delivery', '投递', cs('--primary'), STATE.trendStage === 'delivery');
+  if (showAll || STATE.trendStage === 'interview') addLine('interview', '进入面试', cs('--accent-1'), STATE.trendStage === 'interview');
+  if (showAll || STATE.trendStage === 'offer') addLine('offer', offerScopeLabel(), cs('--accent-2'), STATE.trendStage === 'offer');
+  if (showAll || STATE.trendStage === 'onboard') addLine('onboard', '已入职', cs('--accent-3'), STATE.trendStage === 'onboard');
+
+  const c = echarts.init(document.getElementById('trendChart'), null, { renderer: 'svg' });
+  echarts_instances.trend = c;
+  const txt = cssVar('--text-2');
+  const grid = cssVar('--border');
+  c.setOption({
+    backgroundColor: 'transparent',
+    tooltip: {
+      trigger: 'axis',
+      formatter: function(p) {
+        const month = p[0]?.axisValue;
+        const row = months[month] || {};
+        const lines = [`<strong>${month}</strong>`];
+        p.forEach(x => {
+          lines.push(`${x.marker} ${x.seriesName}: <strong>${x.value}</strong>`);
+        });
+        return lines.join('<br/>');
+      },
+    },
+    legend: { textStyle: { color: txt }, top: 0, right: 0 },
+    grid: { left: 38, right: 16, top: 32, bottom: 28 },
+    xAxis: { type: 'category', data: keys, axisLine: { lineStyle: { color: grid } }, axisLabel: { color: txt, fontSize: 10.5 }, axisTick: { show: false } },
+    yAxis: { type: 'value', axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: txt, fontSize: 10.5 }, splitLine: { lineStyle: { color: grid, type: 'dashed' } } },
+    series,
+  });
+  c.on('click', params => {
+    const month = params.name;
+    const seriesName = params.seriesName;
+    let list = rs.filter(r => {
+      const d = new Date(r.create_time * 1000);
+      return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') === month;
+    });
+    if (seriesName === '进入面试') list = list.filter(reachedInterview);
+    if (seriesName === offerScopeLabel()) list = list.filter(reachedOfferMetric);
+    if (seriesName === '已入职') list = list.filter(reachedOnboard);
+    openDrill(list, `月度趋势 · ${month} · ${seriesName}`, list.length);
+  });
+}
+
+function renderChannelTable(rs) {
+  const byCh = {};
+  rs.forEach(r => {
+    const ch = r.channel_category || '其他';
+    if (!byCh[ch]) byCh[ch] = [];
+    byCh[ch].push(r);
+  });
+  const total = rs.length;
+  const totalOnboard = rs.filter(reachedOnboard).length;
+  const totalInterview = rs.filter(reachedInterview).length;
+  const totalOffer = rs.filter(reachedOfferMetric).length;
+  const rows = Object.entries(byCh).map(([ch, list]) => ({ ch, list, f: computeFunnel(list) }))
+    .sort((a,b) => b.list.length - a.list.length);
+  const html = `
+    <thead><tr>
+      <th>渠道</th>
+      <th>投递</th>
+      <th>占比<span class="formula">投递÷总投递</span></th>
+      <th>进面</th>
+      <th>面试率<span class="formula">进面÷投递</span></th>
+      <th>${offerScopeLabel()}</th>
+      <th>Offer 率<span class="formula">Offer÷进面</span></th>
+      <th>入职</th>
+      <th>入职率<span class="formula">入职÷Offer</span></th>
+      <th>入职占比<span class="formula">入职÷总入职</span></th>
+    </tr></thead>
+    <tbody>
+      ${rows.map(row => {
+        return `
+        <tr data-ch="${escapeHtml(row.ch)}">
+          <td>${escapeHtml(row.ch)}</td>
+          <td><span class="num clickable" data-step="delivery" data-ch="${escapeHtml(row.ch)}">${fmtNum(row.f.delivery)}</span></td>
+          <td>${fmtPct(total ? row.f.delivery/total : 0)}</td>
+          <td><span class="num clickable" data-step="interview" data-ch="${escapeHtml(row.ch)}">${fmtNum(row.f.interview)}</span></td>
+          <td>${fmtPct(row.f.interviewRate)}</td>
+          <td><span class="num clickable" data-step="offer" data-ch="${escapeHtml(row.ch)}">${fmtNum(row.f.offer)}</span></td>
+          <td>${fmtPct(row.f.offerRate)}</td>
+          <td><span class="num clickable" data-step="onboard" data-ch="${escapeHtml(row.ch)}">${fmtNum(row.f.onboard)}</span></td>
+          <td>${fmtPct(row.f.onboardRate)}</td>
+          <td>${fmtPct(totalOnboard ? row.f.onboard/totalOnboard : 0)}</td>
+        </tr>`;
+      }).join('')}
+      <tr style="border-top: 2px solid var(--border-strong);">
+        <td><strong>合计</strong></td>
+        <td><span class="num">${fmtNum(total)}</span></td>
+        <td>—</td>
+        <td><span class="num">${fmtNum(totalInterview)}</span></td>
+        <td>${fmtPct(total ? totalInterview / total : 0)}</td>
+        <td><span class="num">${fmtNum(totalOffer)}</span></td>
+        <td>—</td>
+        <td><span class="num">${fmtNum(totalOnboard)}</span></td>
+        <td>—</td>
+        <td>100%</td>
+      </tr>
+    </tbody>
+  `;
+  document.getElementById('channelTable').innerHTML = html;
+  document.querySelectorAll('#channelTable .clickable').forEach(el => {
+    el.addEventListener('click', () => {
+      const ch = el.dataset.ch;
+      const step = el.dataset.step;
+      let list = rs.filter(r => r.channel_category === ch);
+      let label = `渠道: ${ch}`;
+      if (step === 'interview') { list = list.filter(reachedInterview); label += ' · 进入面试'; }
+      if (step === 'offer') { list = list.filter(reachedOfferMetric); label += ` · ${offerScopeLabel()}`; }
+      if (step === 'onboard') { list = list.filter(reachedOnboard); label += ' · 已入职'; }
+      openDrill(list, label, list.length);
+    });
+  });
+}
+
+// ========== HR Tab ==========
+function renderHRTab() {
+  // If detail view is active, render that instead
+  if (STATE.detailHR) {
+    document.getElementById('hrGrid').style.display = 'none';
+    document.getElementById('hrEmptyState').style.display = 'none';
+    document.querySelector('.hr-toolbar').style.display = 'none';
+    document.getElementById('hrDetailPanel').style.display = '';
+    renderHRDetailPage();
+    return;
+  } else {
+    document.getElementById('hrGrid').style.display = '';
+    document.querySelector('.hr-toolbar').style.display = '';
+    document.getElementById('hrDetailPanel').style.display = 'none';
+    document.getElementById('hrDetailPanel').innerHTML = '';
+  }
+  document.getElementById('baselineSelector').value = STATE.baseline;
+  document.getElementById('hrSort').value = STATE.hrSort;
+  const months = periodMonths();
+  document.getElementById('hrPeriodTip').textContent = `周期 ≈ ${months.toFixed(1)} 个月`;
+  const filteredAll = filterRecords();
+  const grouped = {};
+  filteredAll.forEach(r => {
+    const uid = r.recruiter_user_id || '__none__';
+    if (!grouped[uid]) grouped[uid] = [];
+    grouped[uid].push(r);
+  });
+  let cards = Object.entries(ALL_HR_META).map(([uid, meta]) => {
+    const rs = grouped[uid] || [];
+    return { uid, meta, rs, m: computeHRMetrics(rs, meta) };
+  });
+  if (STATE.recruiters.length) {
+    cards = cards.filter(c => STATE.recruiters.includes(c.uid));
+  }
+  // Hide cards with 0 delivery when filter active (but if filter has only HR explicit, keep)
+  const anyFilterApplied = STATE.business !== 'all' || STATE.dept !== 'all' || STATE.channel !== 'all' || STATE.process !== 'all' || STATE.levels.length > 0;
+  if (anyFilterApplied && !STATE.recruiters.length) {
+    cards = cards.filter(c => c.m.delivery > 0);
+  }
+  cards.sort((a, b) => {
+    const am = a.m, bm = b.m;
+    switch (STATE.hrSort) {
+      case 'onboard': return bm.onboard - am.onboard || bm.delivery - am.delivery;
+      case 'offer': return bm.offer_total - am.offer_total || bm.delivery - am.delivery;
+      case 'delivery': return bm.delivery - am.delivery;
+      case 'active_jobs': return bm.active_jobs - am.active_jobs;
+      case 'interview_rate': return bm.interviewRate - am.interviewRate || bm.delivery - am.delivery;
+      case 'monthly_interview': return bm.monthly_interview - am.monthly_interview;
+      default: return 0;
+    }
+  });
+  document.getElementById('hrCount').textContent = `${cards.length} 位 HR`;
+  const emptyEl = document.getElementById('hrEmptyState');
+  const grid = document.getElementById('hrGrid');
+  if (!cards.length) {
+    emptyEl.style.display = '';
+    grid.innerHTML = '';
+    return;
+  }
+  emptyEl.style.display = 'none';
+  grid.innerHTML = cards.map((c, i) => renderHRCard(c, i + 1, filteredAll)).join('');
+  grid.querySelectorAll('.hr-card').forEach(el => {
+    el.addEventListener('click', e => {
+      if (e.target.closest('.clickable')) return;
+      STATE.detailHR = el.dataset.uid;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderHRTab();
+    });
+  });
+  grid.querySelectorAll('.hr-card .clickable').forEach(el => {
+    el.addEventListener('click', e => {
+      e.stopPropagation();
+      const uid = el.closest('.hr-card').dataset.uid;
+      const step = el.dataset.step;
+      const card = cards.find(c => c.uid === uid);
+      if (step === 'active') { openActiveJobsModal(uid, card.meta); return; }
+      let list = card.rs.slice();
+      let label = `${card.meta.name}`;
+      if (step === 'delivery') label += ' · 所有投递';
+      if (step === 'delivery_shehui') { list = list.filter(r => r.process_type === 1); label += ' · 社招投递'; }
+      if (step === 'delivery_xiaozhao') { list = list.filter(r => r.process_type === 2); label += ' · 校招投递'; }
+      if (step === 'interview') { list = list.filter(reachedInterview); label += ' · 进入面试'; }
+      if (step === 'offer') { list = list.filter(reachedOfferMetric); label += ` · ${offerScopeLabel()}`; }
+      if (step === 'offer_shehui') { list = list.filter(r => reachedOfferMetric(r) && r.process_type === 1); label += ` · 社招 ${offerScopeLabel()}`; }
+      if (step === 'offer_xiaozhao') { list = list.filter(r => reachedOfferMetric(r) && r.process_type === 2); label += ` · 校招 ${offerScopeLabel()}`; }
+      if (step === 'offer_senior') { list = list.filter(r => reachedOfferMetric(r) && recordHasSenior(r)); label += ` · 3 职级 ${offerScopeLabel()}`; }
+      if (step === 'onboard') { list = list.filter(reachedOnboard); label += ' · 已入职'; }
+      if (step === 'onboard_shehui') { list = list.filter(r => reachedOnboard(r) && r.process_type === 1); label += ' · 社招入职'; }
+      if (step === 'onboard_xiaozhao') { list = list.filter(r => reachedOnboard(r) && r.process_type === 2); label += ' · 校招入职'; }
+      if (step === 'onboard_senior') { list = list.filter(r => reachedOnboard(r) && recordHasSenior(r)); label += ' · 3 职级入职'; }
+      openDrill(list, label, list.length);
+    });
+  });
+}
+
+function renderHRDetailPage() {
+  const uid = STATE.detailHR;
+  const meta = HR_META[uid];
+  if (!meta) { STATE.detailHR = null; renderHRTab(); return; }
+  const filteredAll = filterRecords();
+  const rs = filteredAll.filter(r => r.recruiter_user_id === uid);
+  const m = computeHRMetrics(rs, meta);
+  const panel = document.getElementById('hrDetailPanel');
+  panel.innerHTML = `
+    <button class="detail-back" id="detailBack">← 返回 HR 列表</button>
+    <div class="detail-hero">
+      <div>
+        <div class="detail-name">${escapeHtml(meta.name)}</div>
+        <div class="detail-meta">${escapeHtml(meta.primary_business)} · 当前在招 ${meta.active_jobs} 个岗位(社 ${meta.active_jobs_shehui || 0} / 校 ${meta.active_jobs_xiaozhao || 0})</div>
+      </div>
+    </div>
+
+    <div class="detail-kpi-grid">
+      <div class="detail-kpi" data-step="delivery">
+        <div class="detail-kpi-l">总投递</div>
+        <div class="detail-kpi-v">${fmtNum(m.delivery)}</div>
+        <div class="detail-kpi-sub"><span style="color:var(--accent-1)">社 ${fmtNum(m.delivery_shehui)}</span> · <span style="color:var(--accent-3)">校 ${fmtNum(m.delivery_xiaozhao)}</span></div>
+      </div>
+      <div class="detail-kpi" data-step="interview">
+        <div class="detail-kpi-l">进入面试</div>
+        <div class="detail-kpi-v">${fmtNum(m.interview)}</div>
+        <div class="detail-kpi-sub"><span style="color:var(--accent-1)">社 ${fmtNum(m.interview_shehui)}</span> · <span style="color:var(--accent-3)">校 ${fmtNum(m.interview_xiaozhao)}</span> · 面试率 ${fmtPct(m.interviewRate)} <span style="color:var(--text-4)">(进面÷投递)</span></div>
+      </div>
+      <div class="detail-kpi" data-step="offer">
+        <div class="detail-kpi-l">${offerScopeLabel()}</div>
+        <div class="detail-kpi-v">${fmtNum(m.offer_total)}</div>
+        <div class="detail-kpi-sub"><span style="color:var(--accent-1)">社 ${fmtNum(m.offer_shehui)}</span> · <span style="color:var(--accent-3)">校 ${fmtNum(m.offer_xiaozhao)}</span> · Offer 率 ${fmtPct(m.offerRate)} <span style="color:var(--text-4)">(Offer÷进面)</span></div>
+      </div>
+      <div class="detail-kpi" data-step="onboard">
+        <div class="detail-kpi-l">已入职</div>
+        <div class="detail-kpi-v">${fmtNum(m.onboard)}</div>
+        <div class="detail-kpi-sub"><span style="color:var(--accent-1)">社 ${fmtNum(m.onboard_shehui)}</span> · <span style="color:var(--accent-3)">校 ${fmtNum(m.onboard_xiaozhao)}</span> · 入职率 ${fmtPct(m.onboardRate)} <span style="color:var(--text-4)">(入职÷Offer)</span></div>
+      </div>
+      <div class="detail-kpi" data-step="active">
+        <div class="detail-kpi-l">在招岗位</div>
+        <div class="detail-kpi-v">${fmtNum(m.active_jobs)}</div>
+        <div class="detail-kpi-sub"><span style="color:var(--accent-1)">社 ${fmtNum(m.active_jobs_shehui)}</span> · <span style="color:var(--accent-3)">校 ${fmtNum(m.active_jobs_xiaozhao)}</span></div>
+      </div>
+      <div class="detail-kpi">
+        <div class="detail-kpi-l">月均面试</div>
+        <div class="detail-kpi-v">${m.monthly_interview.toFixed(1)}<span style="font-size:14px; color:var(--text-3); margin-left:2px;">人/月</span></div>
+        <div class="detail-kpi-sub">社 ${m.monthly_interview_shehui.toFixed(1)} · 校 ${m.monthly_interview_xiaozhao.toFixed(1)}</div>
+      </div>
+      <div class="detail-kpi">
+        <div class="detail-kpi-l">月均 OFFER</div>
+        <div class="detail-kpi-v">${m.monthly_offer.toFixed(2)}<span style="font-size:14px; color:var(--text-3); margin-left:2px;">人/月</span></div>
+        <div class="detail-kpi-sub">社 ${(m.offer_shehui/periodMonths()).toFixed(2)} · 校 ${(m.offer_xiaozhao/periodMonths()).toFixed(2)}</div>
+      </div>
+      <div class="detail-kpi" data-step="offer_senior">
+        <div class="detail-kpi-l">3 职级 OFFER</div>
+        <div class="detail-kpi-v">${fmtNum(m.offer_senior)}</div>
+        <div class="detail-kpi-sub">3 职级入职 <strong style="color:var(--accent-3)">${fmtNum(m.onboard_senior)}</strong></div>
+      </div>
+    </div>
+
+    ${(() => {
+      // 合计已经自动包含旧系统数据(KPI/漏斗等都是合计)。这里只显示一个简单的"数据来源说明"提示。
+      const histCount = rs.filter(r => r.is_historical).length;
+      if (histCount === 0) return '';
+      return `
+      <div style="margin-bottom: 16px; padding: 10px 14px; background: var(--primary-soft); border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 12px; color: var(--text-3); line-height: 1.6;">
+        💡 该 HR 的合计中包含 <strong style="color: var(--text-2);">${histCount}</strong> 条来自旧系统(moka)的 2026 上半年历史记录,与新系统数据合并展示。点开任意明细,旧系统记录会标 <code style="background:var(--card); padding: 1px 5px; border-radius: 3px;">moka 系统导出</code>。
+      </div>
+      `;
+    })()}
+
+    <div class="charts-row">
+      <div class="card">
+        <div class="card-head">
+          <div><div class="card-title">招聘漏斗</div><div class="card-sub">投递→面试→Offer→入职</div></div>
+        </div>
+        <div id="detailFunnel" class="chart-box chart-box-tall"></div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <div><div class="card-title">渠道结构</div><div class="card-sub">候选人来源分布</div></div>
+          <div class="card-actions">
+            <select class="mini-select" id="detailChannelSel">
+              <option value="delivery" ${STATE.detailChannelStage==='delivery'?'selected':''}>投递</option>
+              <option value="interview" ${STATE.detailChannelStage==='interview'?'selected':''}>面试</option>
+              <option value="offer" ${STATE.detailChannelStage==='offer'?'selected':''}>Offer</option>
+              <option value="onboard" ${STATE.detailChannelStage==='onboard'?'selected':''}>入职</option>
+            </select>
+          </div>
+        </div>
+        <div id="detailChannel" class="chart-box chart-box-tall"></div>
+      </div>
+    </div>
+
+    <div class="charts-row full">
+      <div class="card">
+        <div class="card-head">
+          <div><div class="card-title">月度趋势</div><div class="card-sub">按月份</div></div>
+          <div class="card-actions">
+            <select class="mini-select" id="detailTrendSel">
+              <option value="all" ${STATE.detailTrendStage==='all'?'selected':''}>全部阶段</option>
+              <option value="delivery" ${STATE.detailTrendStage==='delivery'?'selected':''}>仅投递</option>
+              <option value="interview" ${STATE.detailTrendStage==='interview'?'selected':''}>仅面试</option>
+              <option value="offer" ${STATE.detailTrendStage==='offer'?'selected':''}>仅 Offer</option>
+              <option value="onboard" ${STATE.detailTrendStage==='onboard'?'selected':''}>仅入职</option>
+            </select>
+          </div>
+        </div>
+        <div id="detailTrend" class="chart-box" style="height: 340px;"></div>
+      </div>
+    </div>
+
+    <div class="charts-row full">
+      <div class="card">
+        <div class="card-head"><div><div class="card-title">Offer 职级分布</div><div class="card-sub">拿到 Offer 的候选人按职级 · 点柱可下钻</div></div></div>
+        <div id="detailLevelOffer" class="chart-box chart-box-mini"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div><div class="card-title">名下在招岗位</div><div class="card-sub">招聘负责人 = ${escapeHtml(meta.name)} · 状态 = 开放中 · 共 <strong>${meta.active_jobs}</strong> 个(社 ${meta.active_jobs_shehui || 0} / 校 ${meta.active_jobs_xiaozhao || 0})</div></div>
+      </div>
+      <div id="detailJobs"></div>
+    </div>
+  `;
+  document.getElementById('detailBack').addEventListener('click', () => {
+    STATE.detailHR = null;
+    renderHRTab();
+  });
+  panel.querySelectorAll('.detail-kpi').forEach(el => {
+    const step = el.dataset.step;
+    if (!step) return;
+    el.addEventListener('click', () => {
+      if (step === 'active') { openActiveJobsModal(uid, meta); return; }
+      let list = rs.slice();
+      let label = meta.name;
+      if (step === 'delivery') label += ' · 所有投递';
+      if (step === 'interview') { list = list.filter(reachedInterview); label += ' · 进入面试'; }
+      if (step === 'offer') { list = list.filter(reachedOfferMetric); label += ` · ${offerScopeLabel()}`; }
+      if (step === 'onboard') { list = list.filter(reachedOnboard); label += ' · 已入职'; }
+      if (step === 'offer_senior') { list = list.filter(r => reachedOfferMetric(r) && recordHasSenior(r)); label += ` · 3 职级 ${offerScopeLabel()}`; }
+      openDrill(list, label, list.length);
+    });
+  });
+  document.getElementById('detailChannelSel').addEventListener('change', e => {
+    STATE.detailChannelStage = e.target.value;
+    renderDetailCharts(rs, meta);
+  });
+  document.getElementById('detailTrendSel').addEventListener('change', e => {
+    STATE.detailTrendStage = e.target.value;
+    renderDetailCharts(rs, meta);
+  });
+  setTimeout(() => renderDetailCharts(rs, meta), 30);
+}
+
+function countJobs(uid) {
+  // 默认: 仅在招(active)+本 HR 为招聘负责人的岗位
+  let n = 0;
+  for (const jid in JOBS_COMPACT) {
+    const j = JOBS_COMPACT[jid];
+    if (j.active && j.recruiter_id === uid) n++;
+  }
+  return n;
+}
+
+function getActiveJobsForHR(uid) {
+  const list = [];
+  for (const jid in JOBS_COMPACT) {
+    const j = JOBS_COMPACT[jid];
+    if (j.active && j.recruiter_id === uid) {
+      const sample = ALL_RECORDS.find(r => r.job_id === jid) || {};
+      const jobRecords = ALL_RECORDS.filter(r => r.job_id === jid);
+      list.push({
+        job_id: jid,
+        job_title: j.title,
+        process_type: j.process_type,
+        dept: sample.dept_l2_name || sample.dept_leaf_name || '-',
+        biz: sample.business_line || '-',
+        apps: jobRecords.length,
+        interview: jobRecords.filter(reachedInterview).length,
+        bishi: jobRecords.filter(r => r.stage === '笔试').length,
+        offer: jobRecords.filter(reachedOfferMetric).length,
+        onboard: jobRecords.filter(reachedOnboard).length,
+      });
+    }
+  }
+  return list;
+}
+
+function renderDetailCharts(rs, meta) {
+  disposeChartsBy('detail');
+  // Funnel
+  const f = computeFunnel(rs);
+  const fEl = document.getElementById('detailFunnel');
+  if (rs.length) {
+    fEl.innerHTML = '';
+    const chart = echarts.init(fEl, null, { renderer: 'svg' });
+    echarts_instances.detailFunnel = chart;
+    const txt = cssVar('--text-2');
+    chart.setOption({
+      backgroundColor: 'transparent',
+      tooltip: { trigger: 'item', formatter: '{b}: {c} ({d}%)' },
+      series: [{
+        type: 'funnel', left: '12%', top: '8%', bottom: '5%', width: '76%',
+        minSize: '20%', maxSize: '100%', sort: 'descending', gap: 3,
+        label: { formatter: '{b}\n{c}', color: txt, fontSize: 13, fontWeight: 600 },
+        data: [
+          { value: f.delivery, name: '投递', itemStyle: { color: cssVar('--primary') } },
+          { value: f.interview, name: '进入面试', itemStyle: { color: cssVar('--accent-1') } },
+          { value: f.offer, name: offerScopeLabel(), itemStyle: { color: cssVar('--accent-2') } },
+          { value: f.onboard, name: '已入职', itemStyle: { color: cssVar('--accent-3') } },
+        ],
+      }],
+    });
+    chart.on('click', params => {
+      const stepMap = {
+        '投递': [rs, `${meta.name} · 投递`],
+        '进入面试': [rs.filter(reachedInterview), `${meta.name} · 进入面试`],
+        [offerScopeLabel()]: [rs.filter(reachedOfferMetric), `${meta.name} · ${offerScopeLabel()}`],
+        '已入职': [rs.filter(reachedOnboard), `${meta.name} · 已入职`],
+      };
+      const item = stepMap[params.name];
+      if (item) openDrill(item[0], item[1], item[0].length);
+    });
+  } else { fEl.innerHTML = '<div class="empty-state"><div class="em">📊</div><div>当前筛选下 TA 无投递</div></div>'; }
+
+  // Channel
+  const chEl = document.getElementById('detailChannel');
+  const chRs = rs.filter(stageFilter(STATE.detailChannelStage));
+  const counts = {};
+  chRs.forEach(r => counts[r.channel_category] = (counts[r.channel_category]||0) + 1);
+  const chData = Object.entries(counts).map(([name, value]) => ({ name, value })).sort((a,b) => b.value - a.value);
+  if (chData.length) {
+    chEl.innerHTML = '';
+    const chart = echarts.init(chEl, null, { renderer: 'svg' });
+    echarts_instances.detailChannel = chart;
+    const txt = cssVar('--text-2');
+    chart.setOption({
+      backgroundColor: 'transparent',
+      color: ['--primary','--accent-1','--accent-2','--accent-3','--accent-4','--accent-5','#0ea5e9','#f97316'].map(v => v.startsWith('--') ? cssVar(v) : v),
+      tooltip: { trigger: 'item', formatter: '{b}: {c} ({d}%)' },
+      legend: { bottom: '0%', left: 'center', textStyle: { color: txt, fontSize: 11 }, icon: 'circle', itemWidth: 10, itemHeight: 10 },
+      series: [{
+        type: 'pie', radius: ['48%', '74%'], center: ['50%', '42%'],
+        label: { show: true, color: txt, fontSize: 11.5, formatter: p => p.percent >= 1 ? `${p.name}\n${p.percent.toFixed(1)}%` : '' },
+        labelLine: { show: true, length: 8, length2: 10 },
+        itemStyle: { borderColor: cssVar('--bg'), borderWidth: 2 },
+        data: chData,
+      }],
+    });
+    chart.on('click', params => {
+      const list = chRs.filter(r => r.channel_category === params.name);
+      openDrill(list, `${meta.name} · 渠道 ${params.name} · ${stageLabel(STATE.detailChannelStage)}`, list.length);
+    });
+  } else { chEl.innerHTML = '<div class="empty-state"><div class="em">🎯</div><div>当前阶段无数据</div></div>'; }
+
+  // Trend
+  const months = {};
+  rs.forEach(r => {
+    const d = new Date(r.create_time * 1000);
+    const k = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0');
+    if (!months[k]) months[k] = { delivery: 0, interview: 0, offer: 0, onboard: 0 };
+    months[k].delivery++;
+    if (reachedInterview(r)) months[k].interview++;
+    if (reachedOfferMetric(r)) months[k].offer++;
+    if (reachedOnboard(r)) months[k].onboard++;
+  });
+  const keys = Object.keys(months).sort();
+  const tEl = document.getElementById('detailTrend');
+  if (keys.length) {
+    tEl.innerHTML = '';
+    const chart = echarts.init(tEl, null, { renderer: 'svg' });
+    echarts_instances.detailTrend = chart;
+    const txt = cssVar('--text-2');
+    const grid2 = cssVar('--border');
+    const showAll = STATE.detailTrendStage === 'all';
+    const series = [];
+    const addLine = (key, name, color, bold) => series.push({
+      name, type: 'line', smooth: true, data: keys.map(k => months[k][key]),
+      lineStyle: { width: bold ? 3 : 2.5, color }, itemStyle: { color },
+      areaStyle: showAll && key === 'delivery' ? { color, opacity: 0.1 } : undefined,
+      symbolSize: bold ? 9 : 6,
+    });
+    if (showAll || STATE.detailTrendStage === 'delivery') addLine('delivery', '投递', cssVar('--primary'), STATE.detailTrendStage === 'delivery');
+    if (showAll || STATE.detailTrendStage === 'interview') addLine('interview', '进面', cssVar('--accent-1'), STATE.detailTrendStage === 'interview');
+    if (showAll || STATE.detailTrendStage === 'offer') addLine('offer', offerScopeLabel(), cssVar('--accent-2'), STATE.detailTrendStage === 'offer');
+    if (showAll || STATE.detailTrendStage === 'onboard') addLine('onboard', '入职', cssVar('--accent-3'), STATE.detailTrendStage === 'onboard');
+    chart.setOption({
+      backgroundColor: 'transparent',
+      tooltip: { trigger: 'axis' },
+      legend: { textStyle: { color: txt }, top: 0 },
+      grid: { left: 40, right: 20, top: 30, bottom: 28 },
+      xAxis: { type: 'category', data: keys, axisLine: { lineStyle: { color: grid2 } }, axisLabel: { color: txt } },
+      yAxis: { type: 'value', axisLine: { show: false }, axisLabel: { color: txt }, splitLine: { lineStyle: { color: grid2, type: 'dashed' } } },
+      series,
+    });
+    chart.on('click', params => {
+      const month = params.name;
+      let list = rs.filter(r => {
+        const d = new Date(r.create_time * 1000);
+        return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') === month;
+      });
+      if (params.seriesName === '进面') list = list.filter(reachedInterview);
+      if (params.seriesName === offerScopeLabel()) list = list.filter(reachedOfferMetric);
+      if (params.seriesName === '入职') list = list.filter(reachedOnboard);
+      openDrill(list, `${meta.name} · 月度 ${month} · ${params.seriesName}`, list.length);
+    });
+  } else { tEl.innerHTML = '<div class="empty-state"><div class="em">📈</div><div>无时间维度数据</div></div>'; }
+
+  // Offer 职级分布 — 加 drill-down
+  renderLevelBarWithDrill('detailLevelOffer', offerLevelDistribution(rs), `${offerScopeLabel()} 数`, rs.filter(reachedOfferMetric), meta);
+
+  // 名下在招岗位 (招聘负责人=此 HR + active) — 按社招/校招分组
+  const jobsEl = document.getElementById('detailJobs');
+  const allJobs = getActiveJobsForHR(STATE.detailHR).sort((a,b) => b.apps - a.apps);
+  const sheJobs = allJobs.filter(j => j.process_type === 1);
+  const xzJobs = allJobs.filter(j => j.process_type === 2);
+  const otherJobs = allJobs.filter(j => j.process_type !== 1 && j.process_type !== 2);
+  const renderJobsTable = (jobs, accent) => `<table>
+      <thead><tr>
+        <th>岗位</th>
+        <th style="text-align:left">部门</th>
+        <th style="text-align:left">品牌</th>
+        <th>投递</th>
+        <th>进面</th>
+        <th>笔试</th>
+        <th>Offer</th>
+        <th>入职</th>
+      </tr></thead>
+      <tbody>
+        ${jobs.map(j => `<tr>
+          <td>${escapeHtml(j.job_title)}</td>
+          <td style="text-align:left">${escapeHtml(j.dept || '-')}</td>
+          <td style="text-align:left">${escapeHtml(j.biz || '-')}</td>
+          <td><span class="num">${fmtNum(j.apps)}</span></td>
+          <td><span class="num">${fmtNum(j.interview)}</span></td>
+          <td><span class="num">${j.bishi || '-'}</span></td>
+          <td><span class="num" style="color: ${j.offer>0?'var(--accent-2)':'inherit'}">${fmtNum(j.offer)}</span></td>
+          <td><span class="num" style="color: ${j.onboard>0?'var(--accent-3)':'inherit'}; font-weight:${j.onboard>0?700:400}">${fmtNum(j.onboard)}</span></td>
+        </tr>`).join('')}
+      </tbody>
+    </table>`;
+  const groupHeader = (label, count, color) => `<div style="margin: 16px 0 10px; display: flex; align-items: center; gap: 10px;">
+    <span style="width: 4px; height: 18px; background: ${color}; border-radius: 999px;"></span>
+    <span style="font-size: 13px; font-weight: 700; color: var(--text-1);">${label}</span>
+    <span style="font-size: 11.5px; color: var(--text-4);">${count} 个</span>
+  </div>`;
+  if (allJobs.length) {
+    let html = '';
+    if (sheJobs.length) html += groupHeader('社招', sheJobs.length, 'var(--accent-1)') + renderJobsTable(sheJobs);
+    if (xzJobs.length) html += groupHeader('校招', xzJobs.length, 'var(--accent-3)') + renderJobsTable(xzJobs);
+    if (otherJobs.length) html += groupHeader('其他', otherJobs.length, 'var(--text-3)') + renderJobsTable(otherJobs);
+    jobsEl.innerHTML = html;
+  } else { jobsEl.innerHTML = '<div class="empty-state"><div class="em">📋</div><div>当前无在招岗位</div></div>'; }
+}
+
+function renderLevelBarWithDrill(elId, distMap, valueLabel, offerRecords, meta) {
+  const el = document.getElementById(elId);
+  if (!el) return;
+  const levelOrder = LEVEL_CANONICAL.concat(['未设置']);
+  const sorted = levelOrder.filter(l => distMap[l]).map(l => ({ name: l, value: distMap[l] }));
+  if (!sorted.length) { el.innerHTML = `<div class="empty-state"><div class="em">📐</div><div>暂无 ${valueLabel} 数据</div></div>`; return; }
+  el.innerHTML = '';
+  const chart = echarts.init(el, null, { renderer: 'svg' });
+  echarts_instances[elId] = chart;
+  const txt = cssVar('--text-2');
+  const grid2 = cssVar('--border');
+  chart.setOption({
+    backgroundColor: 'transparent',
+    tooltip: { trigger: 'axis', formatter: p => `${p[0].name}<br/>${valueLabel}: <strong>${p[0].value}</strong><br/><span style="color:#888; font-size:10px;">点击查看明细</span>` },
+    grid: { left: 36, right: 20, top: 14, bottom: 28 },
+    xAxis: { type: 'category', data: sorted.map(x => x.name), axisLine: { lineStyle: { color: grid2 } }, axisLabel: { color: txt } },
+    yAxis: { type: 'value', axisLine: { show: false }, axisLabel: { color: txt }, splitLine: { lineStyle: { color: grid2, type: 'dashed' } } },
+    series: [{
+      type: 'bar', data: sorted.map(x => x.value),
+      itemStyle: { color: cssVar('--primary'), borderRadius: [4, 4, 0, 0] },
+      barMaxWidth: 32,
+      label: { show: true, position: 'top', color: txt, fontSize: 11 },
+      cursor: 'pointer',
+    }],
+  });
+  chart.on('click', params => {
+    if (!offerRecords) return;
+    const lvl = params.name;
+    const list = offerRecords.filter(r => (r.job_level_list || ['未设置']).includes(lvl));
+    openDrill(list, `${meta ? meta.name + ' · ' : ''}Offer · 职级 ${lvl}`, list.length);
+  });
+}
+
+function renderLevelBar(elId, distMap, valueLabel) {
+  const el = document.getElementById(elId);
+  if (!el) return;
+  const levelOrder = LEVEL_CANONICAL.concat(['未设置']);
+  const sorted = levelOrder.filter(l => distMap[l]).map(l => ({ name: l, value: distMap[l] }));
+  if (!sorted.length) { el.innerHTML = `<div class="empty-state"><div class="em">📐</div><div>暂无${valueLabel}数据</div></div>`; return; }
+  el.innerHTML = '';
+  const chart = echarts.init(el, null, { renderer: 'svg' });
+  echarts_instances[elId] = chart;
+  const txt = cssVar('--text-2');
+  const grid2 = cssVar('--border');
+  chart.setOption({
+    backgroundColor: 'transparent',
+    tooltip: { trigger: 'axis', formatter: p => `${p[0].name}<br/>${valueLabel}: <strong>${p[0].value}</strong>` },
+    grid: { left: 36, right: 20, top: 14, bottom: 28 },
+    xAxis: { type: 'category', data: sorted.map(x => x.name), axisLine: { lineStyle: { color: grid2 } }, axisLabel: { color: txt } },
+    yAxis: { type: 'value', axisLine: { show: false }, axisLabel: { color: txt }, splitLine: { lineStyle: { color: grid2, type: 'dashed' } } },
+    series: [{
+      type: 'bar', data: sorted.map(x => x.value),
+      itemStyle: { color: cssVar('--primary'), borderRadius: [4, 4, 0, 0] },
+      barMaxWidth: 32,
+      label: { show: true, position: 'top', color: txt, fontSize: 11 },
+    }],
+  });
+}
+
+function computeBaselineFor(uid, meta, filteredAll) {
+  switch (STATE.baseline) {
+    case 'company-avg': return computeFunnel(filteredAll);
+    case 'business-avg': return computeFunnel(filteredAll.filter(r => r.business_line === meta.primary_business));
+    case 'dept-avg': return computeFunnel(filteredAll.filter(r => getDeptDisplay(r) === meta.primary_dept));
+    case 'previous-period': {
+      // "上一周期" = 去年同期 (shift back 365 days, keep window length)
+      const [t0, t1] = getTimeRange();
+      const YEAR = 365 * 86400;
+      return computeFunnel(filterRecords({ timeOverride: [t0 - YEAR, t1 - YEAR], recruiters: [uid] }));
+    }
+    default: return computeFunnel(filteredAll);
+  }
+}
+
+function deltaArrow(cur, base) {
+  if (base == null || !isFinite(base) || base === 0) return { txt: '', cls: 'arrow-flat' };
+  const diff = cur - base;
+  if (Math.abs(diff) < 0.005) return { txt: '≈', cls: 'arrow-flat' };
+  const pct = diff * 100;
+  if (diff > 0) return { txt: '▲ ' + Math.abs(pct).toFixed(1) + 'pp', cls: 'arrow-up' };
+  return { txt: '▼ ' + Math.abs(pct).toFixed(1) + 'pp', cls: 'arrow-down' };
+}
+
+function isPlaceholderName(name) { return /^HR-/.test(name || ''); }
+function isDepartedMeta(meta) { return meta && meta.is_departed; }
+
+function getHistoricalHR(hrName) {
+  const c = HISTORICAL_HR_COMBINED[hrName];
+  if (!c) return null;
+  const s = c.shehui || { offer: 0, onboard: 0, interview: 0, high_level_offer: 0, jobs: 0 };
+  const x = c.xiaozhao || { offer: 0, onboard: 0, interview: 0, high_level_offer: 0, jobs: 0 };
+  return {
+    shehui: s,
+    xiaozhao: x,
+    total: {
+      offer: s.offer + x.offer,
+      onboard: s.onboard + x.onboard,
+      interview: s.interview + x.interview,
+      high_level_offer: s.high_level_offer + x.high_level_offer,
+      jobs: s.jobs + x.jobs,
+    },
+  };
+}
+// backward-compat alias
+function getHistorical2025(hrName) {
+  const h = getHistoricalHR(hrName);
+  if (!h) return null;
+  return { shehui: h.shehui.offer, intern: h.xiaozhao.offer, total: h.total.offer };
+}
+
+function renderHRCard(c, rank, filteredAll) {
+  const isExpanded = STATE.expandedHR === c.uid;
+  const baseLabel = {
+    'company-avg': 'vs 全公司均值',
+    'business-avg': `vs ${c.meta.primary_business} 品牌均值`,
+    'dept-avg': `vs ${c.meta.primary_dept} 部门均值`,
+    'previous-period': 'vs 去年同期(同 HR)',
+  }[STATE.baseline];
+  const baseline = computeBaselineFor(c.uid, c.meta, filteredAll);
+  const iArrow = deltaArrow(c.m.interviewRate, baseline.interviewRate);
+  const oArrow = deltaArrow(c.m.offerRate, baseline.offerRate);
+  const nArrow = deltaArrow(c.m.onboardRate, baseline.onboardRate);
+  const placeholder = isPlaceholderName(c.meta.name);
+  const levelDist = offerLevelDistribution(c.rs);
+  const levelEntries = Object.entries(levelDist).sort((a,b) => b[1] - a[1]);
+  const levelTotal = levelEntries.reduce((a, [_, v]) => a + v, 0);
+  const palette = ['--primary','--accent-1','--accent-2','--accent-3','--accent-4','--accent-5'].map(cssVar);
+  const levelSegs = levelEntries.slice(0, 6).map(([l, v], i) => `
+    <div class="level-seg" style="width: ${levelTotal ? (v/levelTotal*100).toFixed(1) : 0}%; background: ${palette[i % palette.length]};" title="${escapeHtml(l)}: ${v}"></div>
+  `).join('');
+  const levelLegend = levelEntries.slice(0, 6).map(([l, v], i) => `
+    <span class="level-legend-item"><span class="level-legend-dot" style="background: ${palette[i % palette.length]}"></span>${escapeHtml(l)} ${v}</span>
+  `).join('');
+
+  return `
+    <div class="hr-card ${isExpanded ? 'is-expanded' : ''} ${placeholder ? 'is-placeholder' : ''}" data-uid="${c.uid}">
+      <div class="hr-head">
+        <div>
+          <div class="hr-name">${escapeHtml(c.meta.name)}${placeholder ? ' <span class="chip warn" title="未拉到真名">占位</span>' : ''}${isDepartedMeta(c.meta) ? ' <span class="chip warn" title="新系统中已无活跃数据">已离职</span>' : ''}</div>
+          <div class="hr-meta">${isDepartedMeta(c.meta) ? '已离职 · 仅历史数据' : escapeHtml(c.meta.primary_business)}</div>
+        </div>
+        <div class="hr-rank">#${rank}</div>
+      </div>
+
+      <div class="hr-kpis">
+        <div class="hr-kpi">
+          <div class="hr-kpi-v clickable" data-step="delivery">${fmtNum(c.m.delivery)}</div>
+          <div class="hr-kpi-l">投递</div>
+          <div class="hr-kpi-split"><span class="clickable s" data-step="delivery_shehui">社 ${fmtNum(c.m.delivery_shehui)}</span> · <span class="clickable x" data-step="delivery_xiaozhao">校 ${fmtNum(c.m.delivery_xiaozhao)}</span></div>
+        </div>
+        <div class="hr-kpi">
+          <div class="hr-kpi-v clickable" data-step="offer">${fmtNum(c.m.offer_total)}</div>
+          <div class="hr-kpi-l">OFFER</div>
+          <div class="hr-kpi-split"><span class="clickable s" data-step="offer_shehui">社 ${fmtNum(c.m.offer_shehui)}</span> · <span class="clickable x" data-step="offer_xiaozhao">校 ${fmtNum(c.m.offer_xiaozhao)}</span></div>
+        </div>
+        <div class="hr-kpi">
+          <div class="hr-kpi-v clickable" data-step="onboard">${fmtNum(c.m.onboard)}</div>
+          <div class="hr-kpi-l">入职</div>
+          <div class="hr-kpi-split"><span class="clickable s" data-step="onboard_shehui">社 ${fmtNum(c.m.onboard_shehui)}</span> · <span class="clickable x" data-step="onboard_xiaozhao">校 ${fmtNum(c.m.onboard_xiaozhao)}</span></div>
+        </div>
+        <div class="hr-kpi">
+          <div class="hr-kpi-v clickable" data-step="active">${fmtNum(c.m.active_jobs)}</div>
+          <div class="hr-kpi-l">在招</div>
+          <div class="hr-kpi-split"><span class="s">社 ${fmtNum(c.m.active_jobs_shehui)}</span> · <span class="x">校 ${fmtNum(c.m.active_jobs_xiaozhao)}</span></div>
+        </div>
+      </div>
+
+      <div class="hr-section">
+        <div class="hr-section-title">Offer 拆分</div>
+        <div class="split-row">
+          <div class="split-cell">
+            <div class="split-cell-l">社招 OFFER</div>
+            <div class="split-cell-v clickable" data-step="offer_shehui">${fmtNum(c.m.offer_shehui)}</div>
+          </div>
+          <div class="split-cell">
+            <div class="split-cell-l">校招 OFFER</div>
+            <div class="split-cell-v clickable" data-step="offer_xiaozhao">${fmtNum(c.m.offer_xiaozhao)}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hr-section">
+        <div class="hr-section-title">3 职级 (高 P)</div>
+        <div class="split-row">
+          <div class="split-cell">
+            <div class="split-cell-l">3 职级 OFFER</div>
+            <div class="split-cell-v clickable" data-step="offer_senior">${fmtNum(c.m.offer_senior)}</div>
+          </div>
+          <div class="split-cell">
+            <div class="split-cell-l">3 职级入职</div>
+            <div class="split-cell-v clickable" data-step="onboard_senior">${fmtNum(c.m.onboard_senior)}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hr-section">
+        <div class="hr-section-title">月均</div>
+        <div class="split-row">
+          <div class="split-cell">
+            <div class="split-cell-l">月均面试</div>
+            <div class="split-cell-v">${c.m.monthly_interview.toFixed(1)}<span class="sub">人/月</span></div>
+            <div class="hr-kpi-split" style="margin-top: 6px;"><span class="s">社 ${c.m.monthly_interview_shehui.toFixed(1)}</span> · <span class="x">校 ${c.m.monthly_interview_xiaozhao.toFixed(1)}</span></div>
+          </div>
+          <div class="split-cell">
+            <div class="split-cell-l">月均 OFFER</div>
+            <div class="split-cell-v">${c.m.monthly_offer.toFixed(2)}<span class="sub">人/月</span></div>
+            <div class="hr-kpi-split" style="margin-top: 6px;">社 ${(c.m.offer_shehui / periodMonths()).toFixed(2)} · 校 ${(c.m.offer_xiaozhao / periodMonths()).toFixed(2)}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hr-section">
+        <div class="hr-section-title">漏斗效率 <span style="color: var(--text-4); text-transform: none; letter-spacing: 0; font-size: 10.5px; font-weight: 400;">· ${baseLabel}</span></div>
+        <div class="funnel-step" title="进面÷投递">
+          <span style="width: 90px; color: var(--text-4); font-size: 10.5px;">面试率 <span style="font-size:9.5px; opacity:0.7;">进面÷投递</span></span>
+          <div class="funnel-bar"><div class="funnel-fill" style="width: ${(c.m.interviewRate*100).toFixed(1)}%"></div></div>
+          <span class="funnel-rate">${fmtPct(c.m.interviewRate)}<span class="arrow ${iArrow.cls}">${iArrow.txt}</span></span>
+        </div>
+        <div class="funnel-step" title="Offer÷进面">
+          <span style="width: 90px; color: var(--text-4); font-size: 10.5px;">Offer 率 <span style="font-size:9.5px; opacity:0.7;">Offer÷进面</span></span>
+          <div class="funnel-bar"><div class="funnel-fill" style="width: ${(c.m.offerRate*100).toFixed(1)}%; background: var(--accent-2)"></div></div>
+          <span class="funnel-rate">${fmtPct(c.m.offerRate)}<span class="arrow ${oArrow.cls}">${oArrow.txt}</span></span>
+        </div>
+        <div class="funnel-step" title="入职÷Offer">
+          <span style="width: 90px; color: var(--text-4); font-size: 10.5px;">入职率 <span style="font-size:9.5px; opacity:0.7;">入职÷Offer</span></span>
+          <div class="funnel-bar"><div class="funnel-fill" style="width: ${(c.m.onboardRate*100).toFixed(1)}%; background: var(--accent-3)"></div></div>
+          <span class="funnel-rate">${fmtPct(c.m.onboardRate)}<span class="arrow ${nArrow.cls}">${nArrow.txt}</span></span>
+        </div>
+      </div>
+
+      ${levelTotal ? `
+      <div class="hr-section">
+        <div class="hr-section-title">职级分布(Offer)</div>
+        <div class="level-stack">${levelSegs}</div>
+        <div class="level-legend">${levelLegend}</div>
+      </div>
+      ` : ''}
+      ${(() => {
+        const h = getHistoricalHR(c.meta.name);
+        if (!h) return '';
+        return `
+        <div class="hr-section">
+          <div class="hr-section-title" title="${escapeHtml(HISTORICAL_PERIOD_LABEL)} · 按 Offer 发送人维度">${escapeHtml(HISTORICAL_PERIOD_LABEL)} OFFER</div>
+          <div class="split-row">
+            <div class="split-cell">
+              <div class="split-cell-l">社招</div>
+              <div class="split-cell-v" style="color: var(--accent-1);">${fmtNum(h.shehui.offer)}</div>
+              <div class="hr-kpi-split" style="margin-top: 4px;">入职 ${h.shehui.onboard} · 3职级 ${h.shehui.high_level_offer}</div>
+            </div>
+            <div class="split-cell">
+              <div class="split-cell-l">校招</div>
+              <div class="split-cell-v" style="color: var(--accent-3);">${fmtNum(h.xiaozhao.offer)}</div>
+              <div class="hr-kpi-split" style="margin-top: 4px;">入职 ${h.xiaozhao.onboard}</div>
+            </div>
+          </div>
+          <div class="hr-kpi-split" style="margin-top: 10px; text-align: center;">合计 OFFER <strong style="color: var(--text-1);">${fmtNum(h.total.offer)}</strong> · 入职 <strong style="color: var(--text-1);">${h.total.onboard}</strong></div>
+        </div>
+        `;
+      })()}
+      <div style="margin-top: 14px; font-size: 10.5px; color: var(--text-4); text-align: right;">→ 点击查看详情</div>
+    </div>
+  `;
+}
+
+function renderHRDetail(c) {
+  // Trend
+  const months = {};
+  c.rs.forEach(r => {
+    const d = new Date(r.create_time * 1000);
+    const m = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0');
+    if (!months[m]) months[m] = { delivery: 0, interview: 0, offer: 0, onboard: 0 };
+    months[m].delivery++;
+    if (reachedInterview(r)) months[m].interview++;
+    if (reachedOfferMetric(r)) months[m].offer++;
+    if (reachedOnboard(r)) months[m].onboard++;
+  });
+  const keys = Object.keys(months).sort();
+  const trendEl = document.getElementById('hrTrend-' + c.uid);
+  const trendKey = 'hrTrend-' + c.uid;
+  if (echarts_instances[trendKey]) { try { echarts_instances[trendKey].dispose(); } catch(e) {} delete echarts_instances[trendKey]; }
+  if (trendEl && keys.length) {
+    const chart = echarts.init(trendEl, null, { renderer: 'svg' });
+    echarts_instances[trendKey] = chart;
+    const txt = cssVar('--text-2');
+    const grid = cssVar('--border');
+    const showAll = STATE.hrTrendStage === 'all';
+    const series = [];
+    function add(key, name, color, asBar) {
+      series.push(asBar
+        ? { name, type: 'bar', data: keys.map(k => months[k][key]), itemStyle: { color }, barMaxWidth: 18 }
+        : { name, type: 'line', smooth: true, data: keys.map(k => months[k][key]), lineStyle: { color, width: 2 }, itemStyle: { color } });
+    }
+    if (showAll) {
+      add('delivery', '投递', cssVar('--primary'), false);
+      add('onboard', '入职', cssVar('--accent-3'), true);
+    } else if (STATE.hrTrendStage === 'delivery') add('delivery', '投递', cssVar('--primary'), false);
+    else if (STATE.hrTrendStage === 'interview') add('interview', '进面', cssVar('--accent-1'), false);
+    else if (STATE.hrTrendStage === 'offer') add('offer', offerScopeLabel(), cssVar('--accent-2'), false);
+    else if (STATE.hrTrendStage === 'onboard') add('onboard', '入职', cssVar('--accent-3'), false);
+    chart.setOption({
+      backgroundColor: 'transparent',
+      tooltip: { trigger: 'axis' },
+      legend: { textStyle: { color: txt, fontSize: 10 }, top: 0, right: 0, itemHeight: 8, itemWidth: 16 },
+      grid: { left: 32, right: 12, top: 28, bottom: 20 },
+      xAxis: { type: 'category', data: keys, axisLine: { lineStyle: { color: grid } }, axisLabel: { color: txt, fontSize: 9.5 } },
+      yAxis: { type: 'value', axisLine: { show: false }, axisLabel: { color: txt, fontSize: 9.5 }, splitLine: { lineStyle: { color: grid, type: 'dashed' } } },
+      series,
+    });
+    chart.on('click', params => {
+      const month = params.name;
+      let list = c.rs.filter(r => {
+        const d = new Date(r.create_time * 1000);
+        return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') === month;
+      });
+      if (params.seriesName === '进面') list = list.filter(reachedInterview);
+      if (params.seriesName === offerScopeLabel()) list = list.filter(reachedOfferMetric);
+      if (params.seriesName === '入职') list = list.filter(reachedOnboard);
+      openDrill(list, `${c.meta.name} · 月度 ${month} · ${params.seriesName}`, list.length);
+    });
+  } else if (trendEl) {
+    trendEl.innerHTML = '<div class="empty-state"><div class="em">📈</div><div>当前阶段无数据</div></div>';
+  }
+
+  // Channel structure (filtered by stage)
+  const chRs = c.rs.filter(stageFilter(STATE.hrChannelStage));
+  const counts = {};
+  chRs.forEach(r => { counts[r.channel_category] = (counts[r.channel_category]||0) + 1; });
+  const data = Object.entries(counts).map(([name, value]) => ({ name, value })).sort((a,b) => b.value - a.value);
+  const chEl = document.getElementById('hrChannel-' + c.uid);
+  const chKey = 'hrChannel-' + c.uid;
+  if (echarts_instances[chKey]) { try { echarts_instances[chKey].dispose(); } catch(e) {} delete echarts_instances[chKey]; }
+  if (chEl && data.length) {
+    const chart = echarts.init(chEl, null, { renderer: 'svg' });
+    echarts_instances[chKey] = chart;
+    const txt = cssVar('--text-2');
+    chart.setOption({
+      backgroundColor: 'transparent',
+      color: ['--primary','--accent-1','--accent-2','--accent-3','--accent-4','--accent-5','#0ea5e9','#f97316'].map(v => v.startsWith('--') ? cssVar(v) : v),
+      tooltip: { trigger: 'item', formatter: '{b}: {c} ({d}%)' },
+      legend: { type: 'scroll', orient: 'vertical', right: 8, top: 'middle', textStyle: { color: txt, fontSize: 10 }, itemHeight: 8, itemWidth: 8 },
+      series: [{
+        type: 'pie', radius: ['38%', '68%'], center: ['38%', '50%'],
+        label: { show: true, color: txt, fontSize: 10, formatter: p => p.percent >= 3 ? p.percent.toFixed(0)+'%' : '' },
+        labelLine: { show: false },
+        data,
+      }],
+    });
+    chart.on('click', params => {
+      const list = chRs.filter(r => r.channel_category === params.name);
+      openDrill(list, `${c.meta.name} · 渠道 ${params.name} · ${stageLabel(STATE.hrChannelStage)}`, list.length);
+    });
+  } else if (chEl) {
+    chEl.innerHTML = '<div class="empty-state"><div class="em">🎯</div><div>当前阶段无渠道数据</div></div>';
+  }
+}
+
+function openActiveJobsModal(uid, meta) {
+  const list = getActiveJobsForHR(uid).sort((a,b) => b.apps - a.apps);
+  const she = list.filter(j => j.process_type === 1);
+  const xz = list.filter(j => j.process_type === 2);
+  const other = list.filter(j => j.process_type !== 1 && j.process_type !== 2);
+  document.getElementById('modalTitle').textContent = `${meta.name} · 名下在招岗位`;
+  document.getElementById('modalSub').textContent = `招聘负责人 = ${meta.name} · 状态 = 开放中 · 共 ${list.length} 个(社 ${meta.active_jobs_shehui || 0} / 校 ${meta.active_jobs_xiaozhao || 0})`;
+  const renderRows = (jobs) => jobs.map(j => `
+    <div class="person-row" style="grid-template-columns: minmax(220px, 1.6fr) 1fr 1fr 70px;">
+      <div><div class="person-name">${escapeHtml(j.job_title)}</div><div class="person-id">${escapeHtml(j.job_id)}</div></div>
+      <div class="person-cell">${escapeHtml(j.dept || '-')}</div>
+      <div class="person-cell">${escapeHtml(j.biz || '-')}</div>
+      <div class="person-cell" style="text-align: right;">${fmtNum(j.apps)} 投递</div>
+    </div>
+  `).join('');
+  const groupHeader = (label, count, color) => `
+    <div style="padding: 14px 24px 8px; display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,0.02); border-top: 1px solid var(--border);">
+      <span style="width: 4px; height: 16px; background: ${color}; border-radius: 999px;"></span>
+      <span style="font-size: 12.5px; font-weight: 700; color: var(--text-1);">${label}</span>
+      <span style="font-size: 11px; color: var(--text-4);">${count} 个</span>
+    </div>
+  `;
+  if (!list.length) {
+    document.getElementById('modalList').innerHTML = '<div class="modal-empty">当前无在招岗位</div>';
+  } else {
+    let html = '';
+    if (she.length) html += groupHeader('社招', she.length, 'var(--accent-1)') + renderRows(she);
+    if (xz.length) html += groupHeader('校招', xz.length, 'var(--accent-3)') + renderRows(xz);
+    if (other.length) html += groupHeader('其他', other.length, 'var(--text-3)') + renderRows(other);
+    document.getElementById('modalList').innerHTML = html;
+  }
+  document.getElementById('modalBackdrop').classList.add('is-open');
+}
+
+// ========== Referral Tab ==========
+function isReferralRecord(r) {
+  return r.channel_category === '内推' || String(r.channel_leaf || '').includes('内推') || NEW_REFERRAL_APP_IDS.has(String(r.application_id || ''));
+}
+
+function getHistoricalReferralAgg() {
+  const agg = { initial: 0, dept: 0, interview: 0, offer: 0, onboard: 0 };
+  HISTORICAL_REFERRAL_JOBS.forEach(j => {
+    agg.initial += j.initial_screen_applications || 0;
+    agg.dept += j.department_screen_passed || 0;
+    agg.interview += j.interview_created_count || 0;
+    agg.offer += j.offer_sent_applications || 0;
+    agg.onboard += j.onboarded_applications || 0;
+  });
+  return agg;
+}
+
+function getCombinedReferralFunnel(liveRefer) {
+  const live = computeFunnel(liveRefer);
+  const hist = getHistoricalReferralAgg();
+  return {
+    initial: live.delivery + hist.initial,
+    dept: Math.max(hist.dept, hist.interview) + live.interview,
+    interview: live.interview + hist.interview,
+    offer: live.offer + hist.offer,
+    onboard: live.onboard + hist.onboard,
+    live,
+    hist,
+  };
+}
+
+function renderReferralTab() {
+  const rs = filterRecords();
+  const refer = rs.filter(isReferralRecord);
+  const f = computeFunnel(refer);
+  const fAll = computeFunnel(rs);
+  const combined = getCombinedReferralFunnel(refer);
+  const combinedRates = {
+    interview: combined.initial ? combined.interview / combined.initial : 0,
+    offer: combined.interview ? combined.offer / combined.interview : 0,
+    onboard: combined.offer ? combined.onboard / combined.offer : 0,
+  };
+
+  const kpis = [
+    { label: '进入初筛', value: combined.initial, sub: `当前明细 <strong>${fmtNum(f.delivery)}</strong> · 补充汇总 ${fmtNum(combined.hist.initial)}`, filterFn: () => refer, color: 0 },
+    { label: '面试', value: combined.interview, sub: `初筛→面试 <strong>${fmtPct(combinedRates.interview)}</strong>`, filterFn: () => refer.filter(reachedInterview), color: 1 },
+    { label: offerScopeLabel(), value: combined.offer, sub: `面试→${offerScopeShort()} <strong>${fmtPct(combinedRates.offer)}</strong>`, filterFn: () => refer.filter(reachedOfferMetric), color: 2 },
+    { label: '入职', value: combined.onboard, sub: `Offer→入职 <strong>${fmtPct(combinedRates.onboard)}</strong>`, filterFn: () => refer.filter(reachedOnboard), color: 3 },
+  ];
+  const grid = document.getElementById('referralKpi');
+  grid.innerHTML = kpis.map((k, i) => `
+    <div class="kpi-card" data-color="${k.color}" data-i="${i}">
+      <div class="kpi-label">${k.label}</div>
+      <div class="kpi-value">${fmtNum(k.value)}</div>
+      <div class="kpi-sub">${k.sub}</div>
+    </div>
+  `).join('');
+  grid.querySelectorAll('.kpi-card').forEach(c => {
+    c.addEventListener('click', () => {
+      const i = +c.dataset.i;
+      openDrill(kpis[i].filterFn(), '内推 · ' + kpis[i].label, kpis[i].value);
+    });
+  });
+
+  // Funnel
+  disposeChartsBy('referral');
+  const fEl = document.getElementById('referralFunnel');
+  const sub = document.getElementById('referralFunnelSub');
+  if (sub) sub.textContent = '2026 全年累计';
+  if (combined.initial) {
+    fEl.innerHTML = '';
+    const c = echarts.init(fEl, null, { renderer: 'svg' });
+    echarts_instances.referralFunnel = c;
+    const txt = cssVar('--text-2');
+    c.setOption({
+      backgroundColor: 'transparent',
+      tooltip: { trigger: 'item' },
+      series: [{
+        type: 'funnel', left: '12%', top: '8%', bottom: '5%', width: '76%',
+        minSize: '20%', maxSize: '100%', sort: 'descending', gap: 3,
+        label: { formatter: '{b}\n{c}', color: txt, fontSize: 13, fontWeight: 600 },
+        data: [
+          { value: combined.initial, name: '进入初筛', itemStyle: { color: cssVar('--primary') } },
+          { value: combined.dept, name: '部门筛选通过', itemStyle: { color: cssVar('--accent-5') } },
+          { value: combined.interview, name: '面试', itemStyle: { color: cssVar('--accent-1') } },
+          { value: combined.offer, name: offerScopeLabel(), itemStyle: { color: cssVar('--accent-2') } },
+          { value: combined.onboard, name: '入职', itemStyle: { color: cssVar('--accent-3') } },
+        ],
+      }],
+    });
+    c.on('click', params => {
+      const stepMap = {
+        '进入初筛': [refer, '内推 · 进入初筛'],
+        '部门筛选通过': [refer.filter(reachedInterview), '内推 · 部门筛选通过'],
+        '面试': [refer.filter(reachedInterview), '内推 · 面试'],
+        [offerScopeLabel()]: [refer.filter(reachedOfferMetric), `内推 · ${offerScopeLabel()}`],
+        '入职': [refer.filter(reachedOnboard), '内推 · 入职'],
+      };
+      const item = stepMap[params.name];
+      if (item) openDrill(item[0], item[1], item[0].length);
+    });
+  } else {
+    fEl.innerHTML = '<div class="empty-state"><div class="em">🤷</div><div>当前筛选下没有内推数据</div></div>';
+  }
+
+  const subEl = document.getElementById('referralCompareSub');
+  if (subEl) {
+    subEl.innerHTML = `当前筛选下: 内推达到阶段人数 ÷ ${processScopeLabel()}达到同阶段总人数 · Offer 按「${offerScopeLabel()}」`;
+  }
+
+  // Compare
+  const cmpEl = document.getElementById('referralCompare');
+  if (rs.length) {
+    cmpEl.innerHTML = '';
+    const chart = echarts.init(cmpEl, null, { renderer: 'svg' });
+    echarts_instances.referralCompare = chart;
+    const txt = cssVar('--text-2');
+    const grid2 = cssVar('--border');
+    const contributions = [
+      { name: '内推面试占比', ref: f.interview, all: fAll.interview },
+      { name: `内推${offerScopeShort()}占比`, ref: f.offer, all: fAll.offer },
+      { name: '内推入职占比', ref: f.onboard, all: fAll.onboard },
+    ].map(x => ({ ...x, value: x.all ? x.ref / x.all : 0 }));
+    chart.setOption({
+      backgroundColor: 'transparent',
+      tooltip: {
+        trigger: 'axis',
+        formatter: function(p) {
+          const i = p[0].dataIndex;
+          const row = contributions[i];
+          return `<strong>${row.name}</strong><br/>${p[0].marker} 贡献占比: <strong>${(row.value*100).toFixed(1)}%</strong> <span style="color:#888;">= 内推 ${row.ref} ÷ ${processScopeLabel()} ${row.all}</span>`;
+        },
+      },
+      grid: { left: 50, right: 16, top: 24, bottom: 42 },
+      xAxis: { type: 'category', data: contributions.map(x => x.name), axisLine: { lineStyle: { color: grid2 } }, axisLabel: { color: txt } },
+      yAxis: { type: 'value', axisLine: { show: false }, axisLabel: { color: txt, formatter: v => (v*100).toFixed(0)+'%' }, splitLine: { lineStyle: { color: grid2, type: 'dashed' } } },
+      series: [
+        {
+          name: '贡献占比',
+          type: 'bar',
+          barMaxWidth: 42,
+          itemStyle: { color: cssVar('--primary'), borderRadius: [4, 4, 0, 0] },
+          data: contributions.map(x => x.value),
+          label: { show: true, position: 'top', color: txt, fontSize: 11, formatter: p => (p.value*100).toFixed(1) + '%' },
+        },
+      ],
+    });
+    chart.on('click', params => {
+      const row = contributions[params.dataIndex];
+      if (!row) return;
+      const refLists = [
+        refer.filter(reachedInterview),
+        refer.filter(reachedOfferMetric),
+        refer.filter(reachedOnboard),
+      ];
+      openDrill(refLists[params.dataIndex], `${row.name} · 内推 ${row.ref} / 全部 ${row.all}`, refLists[params.dataIndex].length);
+    });
+  } else {
+    cmpEl.innerHTML = '<div class="empty-state"><div class="em">📊</div><div>无数据可对比</div></div>';
+  }
+
+  // Trend
+  const trendEl = document.getElementById('referralTrend');
+  if (refer.length) {
+    trendEl.innerHTML = '';
+    const months = {};
+    refer.forEach(r => {
+      const d = new Date(r.create_time * 1000);
+      const m = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0');
+      if (!months[m]) months[m] = { delivery: 0, interview: 0, onboard: 0 };
+      months[m].delivery++;
+      if (reachedInterview(r)) months[m].interview++;
+      if (reachedOnboard(r)) months[m].onboard++;
+    });
+    const keys = Object.keys(months).sort();
+    const chart = echarts.init(trendEl, null, { renderer: 'svg' });
+    echarts_instances.referralTrend = chart;
+    const txt = cssVar('--text-2');
+    const grid2 = cssVar('--border');
+    chart.setOption({
+      backgroundColor: 'transparent',
+      tooltip: { trigger: 'axis' },
+      legend: { textStyle: { color: txt }, top: 0 },
+      grid: { left: 38, right: 16, top: 36, bottom: 28 },
+      xAxis: { type: 'category', data: keys, axisLine: { lineStyle: { color: grid2 } }, axisLabel: { color: txt } },
+      yAxis: { type: 'value', axisLine: { show: false }, axisLabel: { color: txt }, splitLine: { lineStyle: { color: grid2, type: 'dashed' } } },
+      series: [
+        { name: '投递', type: 'line', smooth: true, data: keys.map(k => months[k].delivery), lineStyle: { color: cssVar('--primary'), width: 2.5 }, itemStyle: { color: cssVar('--primary') }, areaStyle: { color: cssVar('--primary'), opacity: 0.12 } },
+        { name: '进面', type: 'line', smooth: true, data: keys.map(k => months[k].interview), lineStyle: { color: cssVar('--accent-1'), width: 2.5 }, itemStyle: { color: cssVar('--accent-1') } },
+        { name: '入职', type: 'line', smooth: true, data: keys.map(k => months[k].onboard), lineStyle: { color: cssVar('--accent-3'), width: 2.5 }, itemStyle: { color: cssVar('--accent-3') }, symbolSize: 9 },
+      ],
+    });
+    chart.on('click', params => {
+      const month = params.name;
+      let list = refer.filter(r => {
+        const d = new Date(r.create_time * 1000);
+        return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') === month;
+      });
+      if (params.seriesName === '进面') list = list.filter(reachedInterview);
+      if (params.seriesName === '入职') list = list.filter(reachedOnboard);
+      openDrill(list, `内推按月趋势 · ${month} · ${params.seriesName}`, list.length);
+    });
+  } else {
+    trendEl.innerHTML = '<div class="empty-state"><div class="em">📈</div><div>无内推数据</div></div>';
+  }
+
+  // Offer level distribution (referral-only)
+  const offerRefRS = refer.filter(reachedOfferMetric);
+  const offerLevelEl = document.getElementById('referralOfferLevel');
+  if (offerRefRS.length) {
+    offerLevelEl.innerHTML = '';
+    const counts = {};
+    offerRefRS.forEach(r => {
+      (r.job_level_list || ['未设置']).forEach(l => counts[l] = (counts[l]||0) + 1);
+    });
+    const levelOrder = LEVEL_CANONICAL.concat(['未设置']);
+    const sorted = levelOrder.filter(l => counts[l]).map(l => ({ name: l, value: counts[l] }));
+    const chart = echarts.init(offerLevelEl, null, { renderer: 'svg' });
+    echarts_instances.referralOfferLevel = chart;
+    const txt = cssVar('--text-2');
+    const grid2 = cssVar('--border');
+    chart.setOption({
+      backgroundColor: 'transparent',
+      tooltip: { trigger: 'axis', formatter: p => p.map(x => `${x.marker} ${x.name}: <strong>${x.value}</strong> 个 ${offerScopeLabel()}`).join('<br/>') },
+      grid: { left: 38, right: 24, top: 14, bottom: 28 },
+      xAxis: { type: 'category', data: sorted.map(x => x.name), axisLine: { lineStyle: { color: grid2 } }, axisLabel: { color: txt } },
+      yAxis: { type: 'value', axisLine: { show: false }, axisLabel: { color: txt }, splitLine: { lineStyle: { color: grid2, type: 'dashed' } } },
+      series: [{
+        type: 'bar', data: sorted.map(x => x.value), itemStyle: { color: cssVar('--primary') }, barMaxWidth: 36,
+        label: { show: true, position: 'top', color: txt, fontSize: 11 },
+      }],
+    });
+    chart.on('click', params => {
+      const lvl = params.name;
+      const list = offerRefRS.filter(r => (r.job_level_list || ['未设置']).includes(lvl));
+      openDrill(list, `内推 Offer · 职级 ${lvl}`, list.length);
+    });
+  } else {
+    offerLevelEl.innerHTML = '<div class="empty-state"><div class="em">🎓</div><div>当前筛选下内推还没有 Offer<br><span style="font-size:11px; color:var(--text-4)">系统迁移前数据接入后会有更多</span></div></div>';
+  }
+
+  // Table by dept/business
+  const groupKey = STATE.business !== 'all' ? 'dept' : 'business';
+  const buckets = {};
+  refer.forEach(r => {
+    const k = groupKey === 'dept' ? getDeptDisplay(r) : (r.business_line || '其他');
+    if (!buckets[k]) buckets[k] = [];
+    buckets[k].push(r);
+  });
+  const tableEl = document.getElementById('referralTable');
+  if (!Object.keys(buckets).length) {
+    tableEl.innerHTML = '<thead><tr><th>无数据</th></tr></thead>';
+  } else {
+    const headLabel = groupKey === 'dept' ? '部门' : '品牌';
+    const rows = Object.entries(buckets).map(([k, list]) => ({ k, list, f: computeFunnel(list) })).sort((a,b) => b.list.length - a.list.length);
+    tableEl.innerHTML = `
+      <thead><tr>
+        <th>${headLabel}</th><th>投递</th><th>进面</th><th>面试率<span class="formula">进面÷投递</span></th><th>Offer</th><th>入职</th>
+      </tr></thead>
+      <tbody>
+        ${rows.map(row => `
+          <tr>
+            <td>${escapeHtml(row.k)}</td>
+            <td><span class="num clickable" data-step="delivery" data-k="${escapeHtml(row.k)}">${fmtNum(row.f.delivery)}</span></td>
+            <td><span class="num clickable" data-step="interview" data-k="${escapeHtml(row.k)}">${fmtNum(row.f.interview)}</span></td>
+            <td>${fmtPct(row.f.interviewRate)}</td>
+            <td><span class="num clickable" data-step="offer" data-k="${escapeHtml(row.k)}">${fmtNum(row.f.offer)}</span></td>
+            <td><span class="num clickable" data-step="onboard" data-k="${escapeHtml(row.k)}">${fmtNum(row.f.onboard)}</span></td>
+          </tr>
+        `).join('')}
+      </tbody>
+    `;
+    tableEl.querySelectorAll('.clickable').forEach(el => {
+      el.addEventListener('click', () => {
+        const k = el.dataset.k;
+        const step = el.dataset.step;
+        let list = refer.filter(r => (groupKey === 'dept' ? getDeptDisplay(r) : r.business_line) === k);
+        let label = `内推 · ${k}`;
+        if (step === 'interview') { list = list.filter(reachedInterview); label += ' · 进面'; }
+        if (step === 'offer') { list = list.filter(reachedOfferMetric); label += ` · ${offerScopeLabel()}`; }
+        if (step === 'onboard') { list = list.filter(reachedOnboard); label += ' · 入职'; }
+        openDrill(list, label, list.length);
+      });
+    });
+  }
+
+  // YoY — Year over Year
+  renderReferralYoyYear();
+  renderReferralYoyMonth();
+  renderReferralStars();
+  renderReferralOnboardShareTrend();
+}
+
+function renderReferralOnboardShareTrend() {
+  const el = document.getElementById('referralOnboardShareTrend');
+  if (!el) return;
+  const sub = document.getElementById('referralOnboardShareSub');
+  if (sub) {
+    sub.textContent = `入职渠道内"内部推荐"占比 · 2026 分母=${processScopeLabel()}入职 · ${historicalInternNote()}`;
+  }
+  const processOK = r => STATE.process === 'all' || String(r.process_type) === String(STATE.process);
+  const eventProcessOK = ev => STATE.process === 'all' || String(ev.processType) === String(STATE.process);
+  const y2026AllOnboard = ALL_RECORDS.filter(r => new Date(r.create_time*1000).getFullYear() === 2026 && processOK(r) && reachedOnboard(r));
+  const y2026ReferralOnboard = collectReferralStarEvents(false).filter(ev => ev.onboard && eventProcessOK(ev));
+  // Use HISTORICAL.channelShare for 23-25, compute 2026 from Moka + referral API evidence.
+  const years = [2023, 2024, 2025, 2026];
+  const sharePct = years.map(y => {
+    if (y === 2026) {
+      return y2026AllOnboard.length ? +(y2026ReferralOnboard.length / y2026AllOnboard.length * 100).toFixed(1) : null;
+    }
+    if (STATE.process !== 'all') return null;
+    return HISTORICAL.channelShare[y] ? HISTORICAL.channelShare[y]['内部推荐'] : null;
+  });
+  const onboardAbs = years.map(y => {
+    if (y === 2026) {
+      return y2026ReferralOnboard.length;
+    }
+    if (STATE.process !== 'all') return null;
+    const yy = HISTORICAL.yearly[y];
+    const totalOnboard = yy ? (yy.shehui_onboard + yy.intern_onboard) : 0;
+    const share = HISTORICAL.channelShare[y] ? HISTORICAL.channelShare[y]['内部推荐'] : 0;
+    return Math.round(totalOnboard * share / 100);
+  });
+  disposeChartsBy('referralOnboardShareTrend');
+  el.innerHTML = '';
+  const chart = echarts.init(el, null, { renderer: 'svg' });
+  echarts_instances.referralOnboardShareTrend = chart;
+  const txt = cssVar('--text-2');
+  const grid2 = cssVar('--border');
+  chart.setOption({
+    backgroundColor: 'transparent',
+    tooltip: {
+      trigger: 'axis',
+      formatter: function(p) {
+        const i = p[0].dataIndex;
+        const note = years[i] === 2026 ? ` <span style="color:var(--accent-4)">(年度未完 · 分母:${processScopeLabel()}入职)</span>` : (STATE.process !== 'all' ? ' <span style="color:var(--accent-4)">(历史无法按社校拆分)</span>' : '');
+        const lines = [`${p[0].axisValue}${note}`];
+        p.forEach(x => {
+          if (x.seriesName === '内推入职占比') {
+            lines.push(`${x.marker} ${x.seriesName}: <strong>${x.value == null ? '—' : x.value + '%'}</strong>`);
+          } else {
+            lines.push(`${x.marker} ${x.seriesName}: <strong>${x.value == null ? '—' : x.value}</strong>`);
+          }
+        });
+        return lines.join('<br/>');
+      },
+    },
+    legend: { textStyle: { color: txt }, top: 0 },
+    grid: { left: 50, right: 50, top: 36, bottom: 28 },
+    xAxis: { type: 'category', data: years.map(y => y === 2026 ? '2026 *' : String(y)), axisLine: { lineStyle: { color: grid2 } }, axisLabel: { color: txt } },
+    yAxis: [
+      { type: 'value', name: '占比', axisLine: { show: false }, axisLabel: { color: txt, formatter: v => v + '%' }, splitLine: { lineStyle: { color: grid2, type: 'dashed' } }, max: 35 },
+      { type: 'value', name: '绝对数', axisLine: { show: false }, axisLabel: { color: txt }, splitLine: { show: false } },
+    ],
+    series: [
+      { name: '内推入职占比', type: 'line', smooth: true, yAxisIndex: 0, data: sharePct, lineStyle: { color: cssVar('--primary'), width: 3 }, itemStyle: { color: cssVar('--primary') }, symbolSize: 10, label: { show: true, position: 'top', color: txt, fontSize: 11, formatter: p => p.value == null ? '—' : p.value + '%' } },
+      { name: '内推入职数(绝对)', type: 'bar', yAxisIndex: 1, barMaxWidth: 32, itemStyle: { color: cssVar('--primary-soft') }, data: onboardAbs, label: { show: true, position: 'top', color: txt, fontSize: 10.5 } },
+    ],
+    graphic: [{ type: 'text', right: 12, bottom: 6, style: { text: STATE.process === 'all' ? '* 2026 = 实时入职数据,年度未完' : '* 历史 2023-2025 无社招/校招内推占比拆分;2026 分母按' + processScopeLabel() + '入职', fill: cssVar('--text-4'), fontSize: 10 } }],
+  });
+  chart.on('click', params => {
+    const year = years[params.dataIndex];
+    if (year === 2026) {
+      openReferralEventsModal(y2026ReferralOnboard, `内推入职占比 · 2026`, `内推入职 ${fmtNum(y2026ReferralOnboard.length)} / ${processScopeLabel()}入职 ${fmtNum(y2026AllOnboard.length)} · 年度未完`);
+    } else {
+      document.getElementById('modalTitle').textContent = `内推入职占比 · ${year}`;
+      document.getElementById('modalSub').textContent = '该年份来自旧系统聚合占比,当前没有候选人级明细';
+      document.getElementById('modalList').innerHTML = '<div class="modal-empty">旧系统聚合数据无可下钻明细</div>';
+      document.getElementById('modalBackdrop').classList.add('is-open');
+    }
+  });
+}
+
+function normalizePersonName(name) {
+  const n = String(name || '').trim();
+  if (!n || n === '-' || n === '未设置') return '';
+  return n;
+}
+
+function getReferrerName(r) {
+  const fromApi = NEW_REFERRAL_BY_APP.get(String(r.application_id || ''));
+  if (fromApi) return normalizePersonName(fromApi.referrer_name);
+  if (r.is_historical || r.source_label === 'moka系统导出') {
+    const hist = HISTORICAL_REFERRERS_FULL.find(x =>
+      String(x.talent_name || '') === String(r.talent_name || '') &&
+      (String(x.job_title || '') === String(r.job_title || '') || String(x.job_title || '').includes(r.job_title || '') || String(r.job_title || '').includes(x.job_title || ''))
+    );
+    if (hist) return normalizePersonName(hist.referrer_name);
+  }
+  const direct = normalizePersonName(r.referrer_name || r.recommender_name || r.referral_name || r.recommend_name);
+  if (direct) return direct;
+  const ref = r.referral || r.referrer || r.resume_source_info || {};
+  return normalizePersonName(ref.referrer_name || ref.name || ref.zh_name || ref.user_name);
+}
+
+function levelRank(level) {
+  const order = ['未设置', '1-1', '1-2', '1-3', '2-1', '2-2', '2-3', '3-1', '3-2', '3-3', '4', '4-1', '校招'];
+  let s = String(level || '未设置');
+  if (s === '1') s = '1-1';
+  const i = order.indexOf(s);
+  if (i >= 0) return i;
+  const m = s.match(/^([1-4])(?:-([1-4]))?/);
+  return m ? Number(m[1]) * 10 + Number(m[2] || 0) : 0;
+}
+
+function bestLevel(levels) {
+  const arr = (levels || []).filter(Boolean);
+  if (!arr.length) return '未设置';
+  return arr.sort((a, b) => levelRank(b) - levelRank(a))[0];
+}
+
+function mergeReferralEvent(map, key, event) {
+  if (!map.has(key)) {
+    map.set(key, { ...event });
+    return;
+  }
+  const old = map.get(key);
+  old.onboard = old.onboard || event.onboard;
+  old.accepted = old.accepted || event.accepted;
+  if (levelRank(event.level) > levelRank(old.level)) old.level = event.level;
+  old.sources = Array.from(new Set([...(old.sources || []), ...(event.sources || [])]));
+}
+
+function collectReferralStarEvents(excludeLeaders = true) {
+  const events = new Map();
+  HISTORICAL_REFERRERS_FULL.forEach((r, i) => {
+    const name = normalizePersonName(r.referrer_name);
+    if (!name || (excludeLeaders && DEPT_LEADER_NAMES.has(name))) return;
+    const talent = String(r.talent_name || '').trim();
+    const job = String(r.job_title || '').trim();
+    const key = `moka:${name}:${talent}:${job}`;
+    const onboard = !!r.onboarded || String(r.stage || '').includes('已入职');
+    const processType = String(r.source_file || '').includes('校招') ? 2 : 1;
+    mergeReferralEvent(events, key, {
+      source: 'moka',
+      referrerName: name,
+      talentName: talent || '候选人',
+      jobTitle: job || '未设置职位',
+      stage: r.stage || '',
+      onboard,
+      accepted: !!r.accepted,
+      level: onboard ? (r.job_level || '未设置') : '未设置',
+      processType,
+      sources: [r.source_file || 'moka'],
+      sourceRow: r.source_row || i + 1,
+    });
+  });
+  NEW_SYSTEM_REFERRERS.forEach((r, i) => {
+    const name = normalizePersonName(r.referrer_name);
+    if (!name || (excludeLeaders && DEPT_LEADER_NAMES.has(name))) return;
+    const appId = r.application_id || `${r.talent_id || 'talent'}:${i}`;
+    const onboard = String(r.stage || '').includes('已入职');
+    const sourceRecord = ALL_RECORDS.find(x => String(x.application_id || '') === String(r.application_id || '')) || {};
+    mergeReferralEvent(events, `new:${appId}`, {
+      source: 'new',
+      referrerName: name,
+      talentName: r.talent_name || '候选人',
+      jobTitle: r.job_title || '未设置职位',
+      stage: r.stage || '',
+      onboard,
+      accepted: onboard,
+      level: onboard ? bestLevel(r.job_level_list || [r.job_level]) : '未设置',
+      processType: r.process_type || sourceRecord.process_type,
+      sources: ['new_system'],
+      applicationId: r.application_id,
+    });
+  });
+  return Array.from(events.values());
+}
+
+function collectReferralStarStats() {
+  const stats = {};
+  collectReferralStarEvents().forEach(ev => {
+    const n = ev.referrerName;
+    if (!stats[n]) {
+      stats[n] = { name: n, total: 0, onboard: 0, highestLevel: '未设置', highestRank: 0, moka: 0, newSystem: 0, evidence: [] };
+    }
+    const s = stats[n];
+    s.total += 1;
+    if (ev.source === 'moka') s.moka += 1;
+    if (ev.source === 'new') s.newSystem += 1;
+    if (ev.onboard) {
+      s.onboard += 1;
+      const rank = levelRank(ev.level);
+      if (rank > s.highestRank) {
+        s.highestRank = rank;
+        s.highestLevel = ev.level || '未设置';
+      }
+    }
+    s.evidence.push({ talent: ev.talentName, job: ev.jobTitle, stage: ev.stage, level: ev.level, source: ev.source });
+  });
+  return Object.values(stats);
+}
+
+function pickReferralStars() {
+  const people = collectReferralStarStats();
+  const picked = [];
+  const used = new Set();
+  const take = (arr, n, tag) => {
+    arr.filter(p => !used.has(p.name)).slice(0, n).forEach(p => {
+      used.add(p.name);
+      picked.push({ ...p, tag });
+    });
+  };
+  take([...people].filter(p => p.onboard > 0).sort((a, b) => b.highestRank - a.highestRank || b.onboard - a.onboard || b.total - a.total), 1, '职级 No.1');
+  take([...people].filter(p => p.onboard > 0).sort((a, b) => b.onboard - a.onboard || b.highestRank - a.highestRank || b.total - a.total), 2, '入职 Top');
+  take([...people].sort((a, b) => b.total - a.total || b.onboard - a.onboard || b.highestRank - a.highestRank), 3, '内推 Top');
+  if (picked.length < 6) {
+    take([...people].sort((a, b) => b.total - a.total || b.onboard - a.onboard || b.highestRank - a.highestRank), 6 - picked.length, '内推 Top');
+  }
+  return picked.slice(0, 6);
+}
+
+function referralStarRanking(kind) {
+  const people = collectReferralStarStats();
+  if (kind === 'level') {
+    return [...people].filter(p => p.onboard > 0).sort((a, b) => b.highestRank - a.highestRank || b.onboard - a.onboard || b.total - a.total);
+  }
+  if (kind === 'onboard') {
+    return [...people].filter(p => p.onboard > 0).sort((a, b) => b.onboard - a.onboard || b.highestRank - a.highestRank || b.total - a.total);
+  }
+  return [...people].sort((a, b) => b.total - a.total || b.onboard - a.onboard || b.highestRank - a.highestRank);
+}
+
+function referralStarLimitOptions(kind) {
+  const val = STATE.referralStarLimits[kind] || 'default';
+  return `
+    <select class="mini-select referral-star-limit" data-kind="${kind}" style="font-size:11px;">
+      <option value="default" ${val==='default'?'selected':''}>默认</option>
+      <option value="1" ${val==='1'?'selected':''}>Top 1</option>
+      <option value="3" ${val==='3'?'selected':''}>Top 3</option>
+      <option value="5" ${val==='5'?'selected':''}>Top 5</option>
+      <option value="10" ${val==='10'?'selected':''}>Top 10</option>
+      <option value="all" ${val==='all'?'selected':''}>全部</option>
+    </select>
+  `;
+}
+
+function referralStarListForSection(kind, defaultList) {
+  const limit = STATE.referralStarLimits[kind] || 'default';
+  if (limit === 'default') return defaultList;
+  const ranked = referralStarRanking(kind);
+  return limit === 'all' ? ranked : ranked.slice(0, Number(limit));
+}
+
+function openReferralStarModal(name) {
+  const events = collectReferralStarEvents().filter(ev => ev.referrerName === name);
+  openReferralEventsModal(events, `内推达人 · ${name}`, `共 ${fmtNum(events.length)} 条推荐明细 · Moka / 新系统合并去重`);
+}
+
+function openReferralEventsModal(events, title, subtitle) {
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalSub').textContent = subtitle || `共 ${fmtNum(events.length)} 条推荐明细`;
+  if (!events.length) {
+    document.getElementById('modalList').innerHTML = '<div class="modal-empty">无推荐明细</div>';
+  } else {
+    document.getElementById('modalList').innerHTML = events.map(ev => `
+      <div class="person-row" style="grid-template-columns:minmax(170px,1fr) minmax(220px,1.4fr) 110px 90px 100px;">
+        <div>
+          <div class="person-name">${escapeHtml(ev.talentName || '-')}</div>
+          <div class="person-id">${escapeHtml(ev.source === 'moka' ? 'moka 系统导出' : (ev.applicationId || '新系统'))}</div>
+        </div>
+        <div class="person-cell">${escapeHtml(ev.jobTitle || '-')}</div>
+        <div class="person-cell">${escapeHtml(ev.stage || '-')}</div>
+        <div class="person-cell">${escapeHtml(ev.onboard ? (ev.level || '未设置') : '-')}</div>
+        <div class="person-cell">${escapeHtml(ev.source === 'moka' ? 'Moka' : '新系统')}</div>
+      </div>
+    `).join('');
+  }
+  document.getElementById('modalBackdrop').classList.add('is-open');
+}
+
+function renderReferralStars() {
+  const el = document.getElementById('referralStars');
+  if (!el) return;
+  const stars = pickReferralStars();
+  window.__REFERRAL_STARS__ = stars;
+  if (!stars.length) {
+    el.innerHTML = '<div class="empty-state"><div class="em">🏅</div><div>暂无可识别推荐人姓名的内推数据</div></div>';
+    return;
+  }
+  const sections = [
+    { title: '最高职级入职', tag: '职级 No.1', icon: '🏆', kind: 'level' },
+    { title: '入职贡献', tag: '入职 Top', icon: '🎯', kind: 'onboard' },
+    { title: '推荐活跃', tag: '内推 Top', icon: '✨', kind: 'total' },
+  ];
+  el.innerHTML = sections.map(sec => {
+    const list = referralStarListForSection(sec.kind, stars.filter(s => s.tag === sec.tag));
+    return `
+      <div class="referral-star-section">
+        <div class="referral-star-title" style="justify-content:space-between;"><span>${sec.icon} ${sec.title}</span>${referralStarLimitOptions(sec.kind)}</div>
+        ${list.length ? list.map(s => `
+          <div class="referral-star-card" data-referrer="${escapeHtml(s.name)}" style="cursor:pointer;">
+            <div class="referral-avatar">${escapeHtml(s.name.slice(0, 2))}</div>
+            <div>
+              <div class="referral-star-name">${escapeHtml(s.name)}<span class="referral-star-badge">${sec.tag}</span></div>
+              <div class="referral-star-metrics">
+                <span>内推 <strong>${fmtNum(s.total)}</strong></span>
+                <span>入职 <strong>${fmtNum(s.onboard)}</strong></span>
+                <span>最高 <strong>${escapeHtml(s.highestLevel)}</strong></span>
+                <span>Moka <strong>${fmtNum(s.moka || 0)}</strong></span>
+                <span>新系统 <strong>${fmtNum(s.newSystem || 0)}</strong></span>
+              </div>
+            </div>
+          </div>
+        `).join('') : '<div class="empty-state" style="padding:24px 12px;">暂无数据</div>'}
+      </div>
+    `;
+  }).join('');
+  el.querySelectorAll('.referral-star-limit').forEach(sel => {
+    sel.addEventListener('click', e => e.stopPropagation());
+    sel.addEventListener('change', e => {
+      STATE.referralStarLimits[e.target.dataset.kind] = e.target.value;
+      renderReferralStars();
+    });
+  });
+  el.querySelectorAll('.referral-star-card').forEach(card => {
+    card.addEventListener('click', () => openReferralStarModal(card.dataset.referrer));
+  });
+}
+
+function getReferralByYear(year) {
+  const start = new Date(year, 0, 1).getTime() / 1000;
+  const end = new Date(year + 1, 0, 1).getTime() / 1000;
+  return ALL_RECORDS.filter(r => isReferralRecord(r) && r.create_time >= start && r.create_time < end);
+}
+
+function renderReferralYoyYear() {
+  const el = document.getElementById('referralYoyYear');
+  if (!el) return;
+  // 历史 3 年内推入职数(由 channelShare × 总入职 推算)
+  const computeReferralOnboard = (year) => {
+    const y = HISTORICAL.yearly[year];
+    if (!y) return 0;
+    const total = y.shehui_onboard + y.intern_onboard;
+    const share = (HISTORICAL.channelShare[year] || {})['内部推荐'] || 0;
+    return Math.round(total * share / 100);
+  };
+  const f2026 = computeFunnel(getReferralByYear(2026));
+  const onboard2025 = computeReferralOnboard(2025);
+  const onboard2024 = computeReferralOnboard(2024);
+  const onboard2023 = computeReferralOnboard(2023);
+  el.innerHTML = '';
+  const chart = echarts.init(el, null, { renderer: 'svg' });
+  echarts_instances.referralYoyYear = chart;
+  const txt = cssVar('--text-2');
+  const grid2 = cssVar('--border');
+  chart.setOption({
+    backgroundColor: 'transparent',
+    tooltip: { trigger: 'axis', formatter: p => `${p[0].name}<br/>${p.map(x => `${x.marker} ${x.seriesName}: <strong>${x.value || '-'}</strong>`).join('<br/>')}` },
+    legend: { textStyle: { color: txt }, top: 0 },
+    grid: { left: 38, right: 16, top: 32, bottom: 28 },
+    xAxis: { type: 'category', data: ['2023', '2024', '2025', '2026'], axisLine: { lineStyle: { color: grid2 } }, axisLabel: { color: txt } },
+    yAxis: { type: 'value', axisLine: { show: false }, axisLabel: { color: txt }, splitLine: { lineStyle: { color: grid2, type: 'dashed' } } },
+    series: [
+      {
+        name: '内推入职数', type: 'bar', barMaxWidth: 40,
+        itemStyle: { color: cssVar('--primary') },
+        data: [onboard2023, onboard2024, onboard2025, f2026.onboard],
+        label: { show: true, position: 'top', color: txt, fontSize: 11 },
+      },
+    ],
+  });
+  chart.on('click', params => {
+    const year = Number(params.name);
+    if (year === 2026) {
+      const list = getReferralByYear(2026).filter(reachedOnboard);
+      openDrill(list, '年同比 · 2026 内推入职', list.length);
+    } else {
+      document.getElementById('modalTitle').textContent = `年同比 · ${year} 内推入职`;
+      document.getElementById('modalSub').textContent = '该年份来自旧系统聚合推算,当前没有候选人级明细';
+      document.getElementById('modalList').innerHTML = '<div class="modal-empty">旧系统聚合数据无可下钻明细</div>';
+      document.getElementById('modalBackdrop').classList.add('is-open');
+    }
+  });
+  document.getElementById('yoyYearSub').innerHTML = `历史 2023-2025 来自旧系统聚合(占总入职比 × 总入职数推算)。2026 = 新系统实时数据(年度未结束) · 2025-04 之前数据迁移前 <span style="color: var(--accent-4)">⚠️ 2026 历史数据待补</span>`;
+}
+
+function renderReferralYoyMonth() {
+  const el = document.getElementById('referralYoyMonth');
+  if (!el) return;
+  // Group by month for last 12 months, compare to same month previous year
+  const monthsThis = {};
+  const monthsLast = {};
+  ALL_RECORDS.forEach(r => {
+    if (!isReferralRecord(r)) return;
+    const d = new Date(r.create_time * 1000);
+    const key = String(d.getMonth() + 1).padStart(2, '0') + '月';
+    const year = d.getFullYear();
+    if (year === 2026) monthsThis[key] = (monthsThis[key] || 0) + 1;
+    else if (year === 2025) monthsLast[key] = (monthsLast[key] || 0) + 1;
+  });
+  const allKeys = Array.from({length: 12}, (_, i) => String(i+1).padStart(2,'0') + '月');
+  const hasLast = Object.keys(monthsLast).length > 0;
+  const hasThis = Object.keys(monthsThis).length > 0;
+  if (!hasLast && !hasThis) {
+    el.innerHTML = '<div class="empty-state"><div class="em">📅</div><div>暂无内推月度数据</div></div>';
+    return;
+  }
+  el.innerHTML = '';
+  const chart = echarts.init(el, null, { renderer: 'svg' });
+  echarts_instances.referralYoyMonth = chart;
+  const txt = cssVar('--text-2');
+  const grid2 = cssVar('--border');
+  chart.setOption({
+    backgroundColor: 'transparent',
+    tooltip: { trigger: 'axis' },
+    legend: { textStyle: { color: txt }, top: 0 },
+    grid: { left: 38, right: 16, top: 32, bottom: 28 },
+    xAxis: { type: 'category', data: allKeys, axisLine: { lineStyle: { color: grid2 } }, axisLabel: { color: txt, fontSize: 10.5 } },
+    yAxis: { type: 'value', axisLine: { show: false }, axisLabel: { color: txt }, splitLine: { lineStyle: { color: grid2, type: 'dashed' } } },
+    series: [
+      { name: '2025', type: 'line', smooth: true, data: allKeys.map(k => monthsLast[k] || null), lineStyle: { color: cssVar('--text-3'), width: 2, type: 'dashed' }, itemStyle: { color: cssVar('--text-3') }, connectNulls: false },
+      { name: '2026', type: 'line', smooth: true, data: allKeys.map(k => monthsThis[k] || null), lineStyle: { color: cssVar('--primary'), width: 2.5 }, itemStyle: { color: cssVar('--primary') }, areaStyle: { color: cssVar('--primary'), opacity: 0.1 }, connectNulls: false },
+    ],
+  });
+  chart.on('click', params => {
+    const monthNum = parseInt(String(params.name).replace('月',''), 10);
+    const year = Number(params.seriesName);
+    const list = ALL_RECORDS.filter(r => {
+      if (!isReferralRecord(r)) return false;
+      const d = new Date(r.create_time * 1000);
+      return d.getFullYear() === year && d.getMonth() + 1 === monthNum;
+    });
+    openDrill(list, `月同比 · ${year}年${params.name} · 内推投递`, list.length);
+  });
+  document.getElementById('yoyMonthSub').textContent = hasLast
+    ? `2026 vs 2025 各月内推投递数`
+    : `2025 月度数据待导入 · 当前仅展示 2026`;
+}
+
+// ========== Modal / Drill ==========
+function openDrill(list, title, count) {
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalSub').textContent = `共 ${fmtNum(count)} 条记录 · 点击候选人打开飞书招聘后台`;
+  if (!list.length) {
+    document.getElementById('modalList').innerHTML = '<div class="modal-empty">无数据</div>';
+  } else {
+    document.getElementById('modalList').innerHTML = list.slice(0, 500).map(r => {
+      const isHist = r.is_historical || r.source_label === 'moka系统导出';
+      const referrer = getReferrerName(r);
+      const linkCell = isHist
+        ? `<span class="person-cell" style="color: var(--text-4); font-size: 11px; text-align: center; padding: 5px 10px; border: 1px dashed var(--border); border-radius: var(--radius-sm); white-space: nowrap;">moka 系统导出</span>`
+        : `<a class="person-link" href="https://your-tenant.feishu.cn/hire/talent/${r.talent_id}?application_id=${r.application_id}&tableMode=1&backHome=true" target="_blank" rel="noreferrer">打开飞书招聘</a>`;
+      return `
+        <div class="person-row">
+          <div>
+            <div class="person-name">${escapeHtml(r.talent_name || '-')}${r.offer_pending ? ' <span style="font-size:9.5px; color: var(--accent-3); margin-left:4px;">(进入Offer阶段)</span>' : ''}</div>
+            <div class="person-id">${escapeHtml(r.job_title || (isHist ? '历史记录' : r.talent_id))}</div>
+          </div>
+          <div class="person-cell">${escapeHtml(r.stage || '-')}</div>
+          <div class="person-cell">${escapeHtml(referrer ? '推荐人: ' + referrer : (r.channel_category || '-'))}</div>
+          <div class="person-cell">${fmtDate(r.create_time)}</div>
+          <div>${linkCell}</div>
+        </div>
+      `;
+    }).join('') + (list.length > 500 ? `<div class="modal-empty">… 已截断 ${list.length - 500} 条,请缩小筛选范围</div>` : '');
+  }
+  document.getElementById('modalBackdrop').classList.add('is-open');
+}
+function closeModal() { document.getElementById('modalBackdrop').classList.remove('is-open'); }
+
+function openAggregateNoDetail(title, subtitle) {
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalSub').textContent = subtitle || '该图来自聚合数据,当前没有候选人级明细';
+  document.getElementById('modalList').innerHTML = '<div class="modal-empty">聚合数据无可下钻明细</div>';
+  document.getElementById('modalBackdrop').classList.add('is-open');
+}
+
+// ========== Yearly Tab ==========
+// 当前/历史渠道分类映射 (新系统 channel_category → 旧 5 分类)
+const CHANNEL_LEGACY_MAP = {
+  '内推': '内部推荐',
+  '猎头': '猎头',
+  '第三方招聘网站': '外部招聘网站',
+  '内部来源': '招聘官网',  // 旧"招聘官网"主要是内部来源(官网/HR人脉/人才库等)
+  '外部推荐': '其他',
+  '线下来源': '其他',
+  '实习生转正': '其他',
+  '其他': '其他',
+};
+
+// 应用顶部 filter (但忽略时间) — 让 2026 实时数据响应品牌/部门/渠道/类型筛选
+function get2026Records() {
+  return ALL_RECORDS.filter(r => {
+    if (new Date(r.create_time * 1000).getFullYear() !== 2026) return false;
+    if (STATE.business !== 'all' && r.business_line !== STATE.business) return false;
+    if (STATE.dept !== 'all' && getDeptDisplay(r) !== STATE.dept) return false;
+    if (STATE.channel !== 'all' && r.channel_category !== STATE.channel) return false;
+    if (STATE.process !== 'all' && String(r.process_type) !== String(STATE.process)) return false;
+    if (STATE.levels && STATE.levels.length && !(r.job_level_list || []).some(l => STATE.levels.includes(l))) return false;
+    if (STATE.recruiters && STATE.recruiters.length && !STATE.recruiters.includes(r.recruiter_user_id)) return false;
+    return true;
+  });
+}
+
+function compute2026Yearly() {
+  const recs = get2026Records();
+  const shehui = recs.filter(r => r.process_type === 1);
+  const intern = recs.filter(r => r.process_type === 2);
+  return {
+    shehui_offer: shehui.filter(reachedOfferSent).length,
+    shehui_onboard: shehui.filter(reachedOnboard).length,
+    intern_offer: intern.filter(reachedOfferSent).length,
+    intern_onboard: intern.filter(reachedOnboard).length,
+    raw: recs,
+    onboard_records: recs.filter(reachedOnboard),
+  };
+}
+
+function compute2026ChannelShare() {
+  const recs = get2026Records().filter(reachedOnboard);
+  const counts = { '猎头': 0, '招聘官网': 0, '内部推荐': 0, '外部招聘网站': 0, '其他': 0 };
+  recs.forEach(r => {
+    const mapped = CHANNEL_LEGACY_MAP[r.channel_category] || '其他';
+    counts[mapped] = (counts[mapped] || 0) + 1;
+  });
+  const total = recs.length;
+  const share = {};
+  Object.entries(counts).forEach(([k, v]) => share[k] = total ? Math.round(v / total * 100) : 0);
+  return share;
+}
+
+function compute2026Efficiency() {
+  const now = new Date();
+  const months = Math.max(1, (now.getMonth() + 1) + now.getDate() / 30);
+  const recs2026 = get2026Records();
+  const interviewCount = recs2026.filter(reachedInterview).length;
+  const offerCount = recs2026.filter(reachedOfferSent).length;
+  const hrCount = CURRENT_HR_NAMES.size || 1;
+  return {
+    interview: interviewCount / months / hrCount,
+    offer: offerCount / months / hrCount,
+  };
+}
+
+function compute2026HRPerformance() {
+  const recs = get2026Records().filter(reachedOfferSent);
+  const shehui = {}, intern = {};
+  recs.forEach(r => {
+    const meta = HR_META[r.recruiter_user_id];
+    if (!meta) return;
+    const name = meta.name;
+    if (r.process_type === 1) shehui[name] = (shehui[name] || 0) + 1;
+    else if (r.process_type === 2) intern[name] = (intern[name] || 0) + 1;
+  });
+  return { shehui, intern };
+}
+
+function hasDimensionFilterForYearly() {
+  // 这些维度旧聚合数据无法拆分
+  return STATE.business !== 'all'
+    || STATE.dept !== 'all'
+    || STATE.channel !== 'all'
+    || (STATE.levels && STATE.levels.length > 0)
+    || (STATE.recruiters && STATE.recruiters.length > 0);
+}
+
+function renderYearlyTab() {
+  disposeChartsBy('yearly');
+  document.querySelectorAll('[data-current-hr-count]').forEach(el => { el.textContent = CURRENT_HR_NAMES.size; });
+
+  const dimensional = hasDimensionFilterForYearly();
+  // 若使用了旧数据无法拆分的筛选,把历史 3 年视为"该维度无数据",仅展示 2026 实时
+  const blank = { shehui_offer: null, shehui_onboard: null, shehui_cost: null, intern_offer: null, intern_onboard: null };
+  const y23 = dimensional ? blank : HISTORICAL.yearly[2023];
+  const y24 = dimensional ? blank : HISTORICAL.yearly[2024];
+  const y25 = dimensional ? blank : HISTORICAL.yearly[2025];
+  const y26data = compute2026Yearly();
+  const y26 = {
+    shehui_offer: y26data.shehui_offer,
+    shehui_onboard: y26data.shehui_onboard,
+    intern_offer: y26data.intern_offer,
+    intern_onboard: y26data.intern_onboard,
+  };
+  // Process type filter applied to historical totals
+  const showShehui = STATE.process === 'all' || STATE.process === '1';
+  const showIntern = STATE.process === 'all' || STATE.process === '2';
+  const total = (y) => {
+    if (y.shehui_offer == null && y.intern_offer == null) return null;
+    return (showShehui ? (y.shehui_offer || 0) : 0) + (showIntern ? (y.intern_offer || 0) : 0);
+  };
+  const totalOnboard = (y) => {
+    if (y.shehui_onboard == null && y.intern_onboard == null) return null;
+    return (showShehui ? (y.shehui_onboard || 0) : 0) + (showIntern ? (y.intern_onboard || 0) : 0);
+  };
+  const diffPct = (cur, prev) => prev ? ((cur - prev) / prev * 100) : 0;
+  const arrow = (n) => n > 0.5 ? `<span style="color:var(--accent-2)">▲ ${n.toFixed(1)}%</span>` : n < -0.5 ? `<span style="color:var(--accent-4)">▼ ${Math.abs(n).toFixed(1)}%</span>` : `<span style="color:var(--text-4)">≈</span>`;
+
+  // Comparison year (selected by user)
+  const compareYear = STATE.yearlyCompareYear || 2025;
+  const cmp = HISTORICAL.yearly[compareYear];
+  const yCmp = dimensional ? blank : cmp;
+
+  const displayVal = v => v == null ? '—' : fmtNum(v);
+  const safeArrow = (cur, prev, year) => (cur == null || prev == null) ? '<span style="color:var(--text-4)">无可比基线</span>' : `vs ${year} ${arrow(diffPct(cur, prev))}`;
+  const yearSelectorHTML = `
+    <select class="mini-select" id="yearlyCompareSel" style="margin-left: 6px; font-size: 11px;">
+      <option value="2025" ${compareYear===2025?'selected':''}>2025</option>
+      <option value="2024" ${compareYear===2024?'selected':''}>2024</option>
+      <option value="2023" ${compareYear===2023?'selected':''}>2023</option>
+    </select>
+  `;
+  const splitHTML = (sh, xz, color) => {
+    if (sh == null && xz == null) return '';
+    return `<div style="font-size: 11px; color: var(--text-3); margin-top: 6px; font-family: var(--font-num);"><span style="color: var(--accent-1)">社 ${sh==null?'—':sh}</span> · <span style="color: var(--accent-3)">校 ${xz==null?'—':xz}</span></div>`;
+  };
+  const kpis = [
+    {
+      label: `2026 总${historicalOfferScopeLabel()} <span style="color:var(--text-4)">(年度未完)</span>`,
+      value: total(y26),
+      split: splitHTML(showShehui ? y26.shehui_offer : null, showIntern ? y26.intern_offer : null),
+      sub: safeArrow(total(y26), total(yCmp), compareYear),
+      color: 0,
+      drillFn: () => get2026Records().filter(reachedOfferSent),
+      drillTitle: `年度对比 · 2026 总${historicalOfferScopeLabel()}`,
+    },
+    {
+      label: `2026 总入职 <span style="color:var(--text-4)">(年度未完)</span>`,
+      value: totalOnboard(y26),
+      split: splitHTML(showShehui ? y26.shehui_onboard : null, showIntern ? y26.intern_onboard : null),
+      sub: safeArrow(totalOnboard(y26), totalOnboard(yCmp), compareYear),
+      color: 1,
+      drillFn: () => get2026Records().filter(reachedOnboard),
+      drillTitle: '年度对比 · 2026 总入职',
+    },
+    {
+      label: `<span data-cmp-label>${compareYear}</span> 总${historicalOfferScopeLabel()} ${yearSelectorHTML}`,
+      value: total(yCmp),
+      split: dimensional ? '' : splitHTML(showShehui ? cmp.shehui_offer : null, showIntern ? cmp.intern_offer : null),
+      sub: dimensional ? `<span style="color:var(--text-4)">该维度旧数据未拆分</span>` : (HISTORICAL.yearly[compareYear-1] ? `vs ${compareYear-1} ${arrow(diffPct(total(yCmp), total(HISTORICAL.yearly[compareYear-1])))}` : ''),
+      color: 2,
+      aggregateTitle: `年度对比 · ${compareYear} 总${historicalOfferScopeLabel()}`,
+    },
+    {
+      label: `<span data-cmp-label>${compareYear}</span> 总入职`,
+      value: totalOnboard(yCmp),
+      split: dimensional ? '' : splitHTML(showShehui ? cmp.shehui_onboard : null, showIntern ? cmp.intern_onboard : null),
+      sub: dimensional ? `<span style="color:var(--text-4)">该维度旧数据未拆分</span>` : (HISTORICAL.yearly[compareYear-1] ? `vs ${compareYear-1} ${arrow(diffPct(totalOnboard(yCmp), totalOnboard(HISTORICAL.yearly[compareYear-1])))}` : ''),
+      color: 3,
+      aggregateTitle: `年度对比 · ${compareYear} 总入职`,
+    },
+  ];
+  document.getElementById('yearlyKpi').innerHTML = (dimensional ? `
+    <div style="grid-column: 1 / -1; padding: 14px 18px; background: rgba(248,113,113,0.08); border: 1px solid rgba(248,113,113,0.25); border-radius: var(--radius); color: var(--accent-4); font-size: 12.5px; line-height: 1.6;">
+      ⚠️ 已应用 <strong>品牌 / 部门 / 渠道 / 职级 / 负责人</strong> 筛选 —— 旧系统(2023-2025)聚合数据不支持这些维度拆分,2023-2025 显示为 "—" 或全公司总数;<strong style="color:var(--text-1)">仅 2026 实时数据响应筛选</strong>。若需对比,请把这些筛选都设回 "全部"。
+    </div>
+  ` : '') + `
+    <div style="grid-column: 1 / -1; padding: 10px 14px; background: var(--primary-soft); border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--text-3); font-size: 12px; line-height: 1.6;">
+      年度对比固定使用历史同口径: <strong style="color:var(--text-1)">${historicalOfferScopeLabel()}</strong>。${escapeHtml(HISTORICAL_META.offer_scope_note || '')}
+    </div>
+  ` + kpis.map((k, i) => `
+    <div class="kpi-card" data-color="${k.color}" data-i="${i}">
+      <div class="kpi-label" style="display: flex; align-items: center; flex-wrap: wrap; gap: 2px;">${k.label}</div>
+      <div class="kpi-value">${displayVal(k.value)}</div>
+      ${k.split}
+      <div class="kpi-sub">${k.sub}</div>
+    </div>
+  `).join('');
+  document.querySelectorAll('#yearlyKpi .kpi-card').forEach(card => {
+    card.addEventListener('click', () => {
+      const k = kpis[Number(card.dataset.i)];
+      if (k.drillFn) {
+        const list = k.drillFn();
+        openDrill(list, k.drillTitle, list.length);
+      } else {
+        openAggregateNoDetail(k.aggregateTitle, '历史年度 KPI 来自聚合表,当前没有候选人级明细');
+      }
+    });
+  });
+  // Wire selector(s) — there may be 2 selectors (one per compare-year KPI card)
+  document.querySelectorAll('#yearlyCompareSel').forEach(sel => {
+    sel.value = compareYear;
+    sel.addEventListener('click', e => e.stopPropagation());
+    sel.addEventListener('change', e => {
+      STATE.yearlyCompareYear = +e.target.value;
+      renderYearlyTab();
+    });
+  });
+
+  const years4 = ['2023', '2024', '2025', '2026'];
+  const txt = cssVar('--text-2');
+  const grid2 = cssVar('--border');
+
+  // 2026 label mark (incomplete year)
+  const axisLabelFormatter = v => v === '2026' ? '2026 *' : v;
+
+  // Trend chart (4 lines × 4 years)
+  const trendEl = document.getElementById('yearlyTrend');
+  const tchart = echarts.init(trendEl, null, { renderer: 'svg' });
+  echarts_instances.yearlyTrend = tchart;
+  tchart.setOption({
+    backgroundColor: 'transparent',
+    tooltip: { trigger: 'axis', formatter: p => `${p[0].axisValue}${p[0].axisValue==='2026'?' (年度未完)':''}<br/>${p.map(x => `${x.marker} ${x.seriesName}: <strong>${x.value}</strong>`).join('<br/>')}` },
+    legend: { textStyle: { color: txt }, top: 0 },
+    grid: { left: 44, right: 20, top: 36, bottom: 38 },
+    xAxis: { type: 'category', data: years4, axisLine: { lineStyle: { color: grid2 } }, axisLabel: { color: txt, formatter: axisLabelFormatter } },
+    yAxis: { type: 'value', axisLine: { show: false }, axisLabel: { color: txt }, splitLine: { lineStyle: { color: grid2, type: 'dashed' } } },
+    series: [
+      ...(showShehui ? [
+        { name: `社招${historicalOfferScopeLabel()}`, type: 'line', smooth: true, data: [y23.shehui_offer, y24.shehui_offer, y25.shehui_offer, y26.shehui_offer], lineStyle: { color: cssVar('--primary'), width: 2.5 }, itemStyle: { color: cssVar('--primary') }, symbolSize: 9, label: { show: true, position: 'top', color: txt, fontSize: 10.5 } },
+        { name: '社招入职', type: 'line', smooth: true, data: [y23.shehui_onboard, y24.shehui_onboard, y25.shehui_onboard, y26.shehui_onboard], lineStyle: { color: cssVar('--accent-2'), width: 2 }, itemStyle: { color: cssVar('--accent-2') }, label: { show: true, position: 'bottom', color: txt, fontSize: 10.5 } },
+      ] : []),
+      ...(showIntern ? [
+        { name: `实习${historicalOfferScopeLabel()}`, type: 'line', smooth: true, data: [y23.intern_offer, y24.intern_offer, y25.intern_offer, y26.intern_offer], lineStyle: { color: cssVar('--accent-1'), width: 2.5 }, itemStyle: { color: cssVar('--accent-1') }, symbolSize: 9, label: { show: true, position: 'top', color: txt, fontSize: 10.5 } },
+        { name: '实习入职', type: 'line', smooth: true, data: [y23.intern_onboard, y24.intern_onboard, y25.intern_onboard, y26.intern_onboard], lineStyle: { color: cssVar('--accent-3'), width: 2 }, itemStyle: { color: cssVar('--accent-3') }, label: { show: true, position: 'bottom', color: txt, fontSize: 10.5 } },
+      ] : []),
+    ],
+    graphic: [{ type: 'text', right: 12, bottom: 6, style: { text: '* 2026 年度未完(实时)', fill: cssVar('--text-4'), fontSize: 10 } }],
+  });
+  tchart.on('click', params => {
+    if (params.name !== '2026') {
+      openAggregateNoDetail(`年度趋势 · ${params.name} · ${params.seriesName}`);
+      return;
+    }
+    let list = get2026Records();
+    if (params.seriesName.includes('社招')) list = list.filter(r => r.process_type === 1);
+    if (params.seriesName.includes('实习')) list = list.filter(r => r.process_type === 2);
+    if (params.seriesName.includes('Offer')) list = list.filter(reachedOfferSent);
+    if (params.seriesName.includes('入职')) list = list.filter(reachedOnboard);
+    openDrill(list, `年度趋势 · 2026 · ${params.seriesName}`, list.length);
+  });
+
+  // Cost chart (2026 cost 未知, 显示 N/A)
+  const costEl = document.getElementById('yearlyCost');
+  const cchart = echarts.init(costEl, null, { renderer: 'svg' });
+  echarts_instances.yearlyCost = cchart;
+  cchart.setOption({
+    backgroundColor: 'transparent',
+    tooltip: { trigger: 'axis', formatter: p => `${p[0].name}<br/>人均 Offer 成本: <strong>${p[0].value ? '¥'+fmtNum(p[0].value) : '暂无数据'}</strong>` },
+    grid: { left: 60, right: 24, top: 16, bottom: 38 },
+    xAxis: { type: 'category', data: years4, axisLine: { lineStyle: { color: grid2 } }, axisLabel: { color: txt, formatter: axisLabelFormatter } },
+    yAxis: { type: 'value', axisLine: { show: false }, axisLabel: { color: txt, formatter: v => '¥' + v }, splitLine: { lineStyle: { color: grid2, type: 'dashed' } } },
+    series: [{
+      type: 'bar', barMaxWidth: 60,
+      data: [y23.shehui_cost, y24.shehui_cost, y25.shehui_cost, null],
+      itemStyle: { color: cssVar('--accent-3'), borderRadius: [4, 4, 0, 0] },
+      label: { show: true, position: 'top', color: txt, fontSize: 12, formatter: p => p.value ? '¥' + p.value : 'N/A' },
+    }],
+    graphic: [{ type: 'text', right: 12, bottom: 6, style: { text: dimensional ? '* 该维度旧数据未拆分,仅 2026 实时' : '* 2026 成本数据暂无', fill: cssVar('--text-4'), fontSize: 10 } }],
+  });
+  cchart.on('click', params => {
+    openAggregateNoDetail(`人均 Offer 成本 · ${params.name}`, params.name === '2026' ? '2026 成本数据暂无' : '成本图只有聚合成本,没有候选人级明细');
+  });
+
+  // Channel stack (含 2026 实时入职渠道)
+  const share2026 = compute2026ChannelShare();
+  const chEl = document.getElementById('yearlyChannel');
+  const chchart = echarts.init(chEl, null, { renderer: 'svg' });
+  echarts_instances.yearlyChannel = chchart;
+  const channels = ['猎头', '招聘官网', '内部推荐', '外部招聘网站', '其他'];
+  const channelColors = [cssVar('--accent-4'), cssVar('--accent-2'), cssVar('--accent-3'), cssVar('--primary'), cssVar('--accent-1')];
+  const channelData = (y) => y === 2026 ? share2026 : HISTORICAL.channelShare[y];
+  chchart.setOption({
+    backgroundColor: 'transparent',
+    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, formatter: p => `${p[0].name}${p[0].name==='2026'?' (年度未完 · 仅 '+y26data.onboard_records.length+' 条入职)':''}<br/>` + p.map(x => `${x.marker} ${x.seriesName}: <strong>${x.value}%</strong>`).join('<br/>') },
+    legend: { textStyle: { color: txt }, top: 0 },
+    grid: { left: 60, right: 32, top: 36, bottom: 38 },
+    xAxis: { type: 'value', max: 100, axisLine: { show: false }, axisLabel: { color: txt, formatter: '{value}%' }, splitLine: { lineStyle: { color: grid2, type: 'dashed' } } },
+    yAxis: { type: 'category', data: years4, axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: txt, fontSize: 12.5, formatter: axisLabelFormatter } },
+    series: channels.map((ch, i) => ({
+      name: ch, type: 'bar', stack: 'total',
+      itemStyle: { color: channelColors[i % channelColors.length] },
+      data: [2023, 2024, 2025, 2026].map(y => {
+        if (dimensional && y !== 2026) return 0;  // 历史无拆分,留白
+        return channelData(y)[ch] || 0;
+      }),
+      label: { show: true, color: '#fff', fontSize: 11, formatter: p => p.value >= 4 ? p.value + '%' : '' },
+      barWidth: 28,
+    })),
+    graphic: [{ type: 'text', right: 12, bottom: 6, style: { text: dimensional ? '* 旧数据无该维度拆分;2026 基于 ' + y26data.onboard_records.length + ' 条实时入职' : '* 2026 基于 ' + y26data.onboard_records.length + ' 条实时入职数据', fill: cssVar('--text-4'), fontSize: 10 } }],
+  });
+  chchart.on('click', params => {
+    if (params.name !== '2026') {
+      openAggregateNoDetail(`入职渠道占比 · ${params.name} · ${params.seriesName}`);
+      return;
+    }
+    const list = get2026Records().filter(r => reachedOnboard(r) && (CHANNEL_LEGACY_MAP[r.channel_category] || '其他') === params.seriesName);
+    openDrill(list, `入职渠道占比 · 2026 · ${params.seriesName}`, list.length);
+  });
+
+  // HR efficiency (含 2026 实时)
+  const eff2026 = compute2026Efficiency();
+  const effEl = document.getElementById('yearlyEfficiency');
+  const echart = echarts.init(effEl, null, { renderer: 'svg' });
+  echarts_instances.yearlyEfficiency = echart;
+  echart.setOption({
+    backgroundColor: 'transparent',
+    tooltip: { trigger: 'axis' },
+    legend: { textStyle: { color: txt }, top: 0 },
+    grid: { left: 38, right: 20, top: 36, bottom: 38 },
+    xAxis: { type: 'category', data: years4, axisLine: { lineStyle: { color: grid2 } }, axisLabel: { color: txt, formatter: axisLabelFormatter } },
+    yAxis: { type: 'value', axisLine: { show: false }, axisLabel: { color: txt }, splitLine: { lineStyle: { color: grid2, type: 'dashed' } } },
+    series: [
+      { name: 'HR 月均面试量', type: 'line', smooth: true, data: [dimensional ? null : HISTORICAL.hrEfficiency[2023].interview, dimensional ? null : HISTORICAL.hrEfficiency[2024].interview, dimensional ? null : HISTORICAL.hrEfficiency[2025].interview, +eff2026.interview.toFixed(1)], lineStyle: { color: cssVar('--primary'), width: 2.5 }, itemStyle: { color: cssVar('--primary') }, symbolSize: 9, label: { show: true, position: 'top', color: txt }, connectNulls: false },
+      { name: `HR 月均${historicalOfferScopeLabel()}量`, type: 'line', smooth: true, data: [dimensional ? null : HISTORICAL.hrEfficiency[2023].offer, dimensional ? null : HISTORICAL.hrEfficiency[2024].offer, dimensional ? null : HISTORICAL.hrEfficiency[2025].offer, +eff2026.offer.toFixed(2)], lineStyle: { color: cssVar('--accent-2'), width: 2.5 }, itemStyle: { color: cssVar('--accent-2') }, symbolSize: 9, label: { show: true, position: 'bottom', color: txt }, connectNulls: false },
+    ],
+    graphic: [{ type: 'text', right: 12, bottom: 6, style: { text: dimensional ? '* 旧数据无该维度拆分;2026 实时计算' : '* 2026 = 实时投递人数÷月数÷HR数', fill: cssVar('--text-4'), fontSize: 10 } }],
+  });
+  echart.on('click', params => {
+    if (params.name !== '2026') {
+      openAggregateNoDetail(`HR 月均工作量 · ${params.name} · ${params.seriesName}`);
+      return;
+    }
+    const list = get2026Records().filter(params.seriesName.includes('Offer') ? reachedOfferSent : reachedInterview);
+    openDrill(list, `HR 月均工作量 · 2026 · ${params.seriesName}`, list.length);
+  });
+
+  // Conversion ratio
+  document.getElementById('yearlyConversion').innerHTML = `
+    <div style="display: grid; gap: 14px;">
+      <div style="background: rgba(255,255,255,0.025); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px 18px;">
+        <div style="font-size: 11px; color: var(--text-4); letter-spacing: 0.4px; margin-bottom: 8px;">2024</div>
+        <div style="font-size: 14px; color: var(--text-2); line-height: 1.7;">${escapeHtml(HISTORICAL.conversionRatio[2024])}</div>
+      </div>
+      <div style="background: var(--primary-soft); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); padding: 14px 18px;">
+        <div style="font-size: 11px; color: var(--primary); letter-spacing: 0.4px; margin-bottom: 8px;">2025</div>
+        <div style="font-size: 14px; color: var(--text-1); line-height: 1.7;">${escapeHtml(HISTORICAL.conversionRatio[2025])}</div>
+      </div>
+      <div style="font-size: 12px; color: var(--accent-4); line-height: 1.6;">
+        ⚠️ 招聘转化率降低,招聘难度上升,工作量增大
+      </div>
+    </div>
+  `;
+
+  // HR personal performance — chart or table
+  // Note: 2024/2023 历史 HR 个人维度无数据,只有 2025 全年聚合
+  const perf2026 = compute2026HRPerformance();
+  const cmpHasHR = compareYear === 2025;
+  const cmpHRshe = cmpHasHR ? HISTORICAL.hr2025.shehui_offer : {};
+  const cmpHRint = cmpHasHR ? HISTORICAL.hr2025.intern_offer : {};
+
+  document.getElementById('yearlyHrTitle').textContent =
+    cmpHasHR ? `HR 个人成绩 · 2026 vs ${compareYear}` : `HR 个人成绩 · 仅 2026 (旧年 HR 维度无数据)`;
+
+  const allHRNames = new Set([
+    ...Object.keys(cmpHRshe),
+    ...Object.keys(cmpHRint),
+    ...Object.keys(perf2026.shehui),
+    ...Object.keys(perf2026.intern),
+  ]);
+  const rows = [...allHRNames].map(name => ({
+    name,
+    is_departed: !CURRENT_HR_NAMES.has(name),
+    cmp_shehui: (dimensional || !cmpHasHR) ? null : (cmpHRshe[name] || 0),
+    cmp_intern: (dimensional || !cmpHasHR) ? null : (cmpHRint[name] || 0),
+    s26_shehui: perf2026.shehui[name] || 0,
+    s26_intern: perf2026.intern[name] || 0,
+  }));
+  rows.forEach(r => {
+    r.cmp_total = (r.cmp_shehui == null && r.cmp_intern == null) ? null : ((r.cmp_shehui || 0) + (r.cmp_intern || 0));
+    r.s26_total = r.s26_shehui + r.s26_intern;
+  });
+  rows.sort((a,b) => (b.cmp_total || 0) - (a.cmp_total || 0) || b.s26_total - a.s26_total);
+  const dash = v => v == null ? '<span style="color:var(--text-4)">—</span>' : fmtNum(v);
+  const bodyEl = document.getElementById('yearlyHrBody');
+
+  if (STATE.yearlyHrViewMode === 'chart') {
+    // 横向条形图: 每 HR 一行,对比年 vs 2026 (含社招/实习拆分作 stack)
+    bodyEl.innerHTML = `<div id="yearlyHrChartMain" style="width: 100%; height: ${Math.max(280, rows.length * 36 + 80)}px;"></div>`;
+    const chartEl = document.getElementById('yearlyHrChartMain');
+    const chart = echarts.init(chartEl, null, { renderer: 'svg' });
+    echarts_instances.yearlyHrChartMain = chart;
+    const names = rows.map(r => r.name).reverse();  // reverse so highest at top
+    const rowsRev = [...rows].reverse();
+    const cmpVals = rowsRev.map(r => r.cmp_total);
+    const s26Vals = rowsRev.map(r => r.s26_total);
+    chart.setOption({
+      backgroundColor: 'transparent',
+      tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+      legend: { textStyle: { color: txt }, top: 0 },
+      grid: { left: 80, right: 50, top: 36, bottom: 28 },
+      xAxis: { type: 'value', axisLine: { show: false }, axisLabel: { color: txt }, splitLine: { lineStyle: { color: grid2, type: 'dashed' } } },
+      yAxis: { type: 'category', data: names, axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: txt, fontSize: 12 } },
+      series: [
+        { name: `${compareYear} 总${historicalOfferScopeLabel()}`, type: 'bar', barMaxWidth: 14, itemStyle: { color: cssVar('--text-3'), borderRadius: [0, 3, 3, 0] }, data: cmpVals, label: { show: true, position: 'right', color: txt, fontSize: 10.5, formatter: p => p.value == null ? '—' : p.value } },
+        { name: `2026 至今${historicalOfferScopeLabel()}`, type: 'bar', barMaxWidth: 14, itemStyle: { color: cssVar('--primary'), borderRadius: [0, 3, 3, 0] }, data: s26Vals, label: { show: true, position: 'right', color: cssVar('--primary'), fontSize: 10.5, fontWeight: 700 } },
+      ],
+    });
+    chart.on('click', params => {
+      const name = params.name;
+      if (!params.seriesName.includes('2026')) {
+        openAggregateNoDetail(`HR 个人成绩 · ${compareYear} · ${name}`, '历史 HR 成绩来自聚合表,当前没有候选人级明细');
+        return;
+      }
+      const uid = Object.entries(ALL_HR_META).find(([_, m]) => m.name === name)?.[0];
+      const list = get2026Records().filter(r => r.recruiter_user_id === uid && reachedOfferSent(r));
+      openDrill(list, `HR 个人成绩 · 2026 · ${name} · Offer`, list.length);
+    });
+  } else {
+    // 表格模式
+    bodyEl.innerHTML = `<table>
+      <thead><tr>
+        <th rowspan="2" style="vertical-align: middle;">HR</th>
+        <th colspan="3" style="text-align: center; border-left: 1px solid var(--border);">${compareYear} 全年</th>
+        <th colspan="3" style="text-align: center; border-left: 1px solid var(--border);">2026 至今 <span class="formula">实时</span></th>
+      </tr><tr>
+        <th style="border-left: 1px solid var(--border);">社招</th>
+        <th>实习</th>
+        <th>总 OFFER</th>
+        <th style="border-left: 1px solid var(--border);">社招</th>
+        <th>实习</th>
+        <th>总 OFFER</th>
+      </tr></thead>
+      <tbody>
+        ${rows.map(r => `
+          <tr style="${r.is_departed ? 'opacity: 0.7;' : ''}">
+            <td>${escapeHtml(r.name)}${r.is_departed ? ' <span class="chip warn" style="margin-left:6px; font-size:9.5px;">已离职</span>' : ''}</td>
+            <td style="border-left: 1px solid var(--border);"><span class="num">${dash(r.cmp_shehui)}</span></td>
+            <td><span class="num">${dash(r.cmp_intern)}</span></td>
+            <td><span class="num" style="color:var(--text-1); font-weight:700">${dash(r.cmp_total)}</span></td>
+            <td style="border-left: 1px solid var(--border);"><span class="num">${fmtNum(r.s26_shehui)}</span></td>
+            <td><span class="num">${fmtNum(r.s26_intern)}</span></td>
+            <td><span class="num" style="color:var(--primary); font-weight:700">${fmtNum(r.s26_total)}</span></td>
+          </tr>
+        `).join('')}
+        <tr style="border-top: 2px solid var(--border-strong);">
+          <td><strong>合计</strong></td>
+          <td style="border-left: 1px solid var(--border);"><span class="num">${dash(rows.some(r => r.cmp_shehui != null) ? rows.reduce((s, r) => s + (r.cmp_shehui||0), 0) : null)}</span></td>
+          <td><span class="num">${dash(rows.some(r => r.cmp_intern != null) ? rows.reduce((s, r) => s + (r.cmp_intern||0), 0) : null)}</span></td>
+          <td><span class="num">${dash(rows.some(r => r.cmp_total != null) ? rows.reduce((s, r) => s + (r.cmp_total||0), 0) : null)}</span></td>
+          <td style="border-left: 1px solid var(--border);"><span class="num">${fmtNum(rows.reduce((s, r) => s + r.s26_shehui, 0))}</span></td>
+          <td><span class="num">${fmtNum(rows.reduce((s, r) => s + r.s26_intern, 0))}</span></td>
+          <td><span class="num">${fmtNum(rows.reduce((s, r) => s + r.s26_total, 0))}</span></td>
+        </tr>
+      </tbody>
+    </table>`;
+  }
+  // Drop the legacy template (we wrote our own above)
+  return;
+}
+
+// (legacy table template — dead code preserved to avoid syntax errors)
+function _legacyYearlyHrTable_unused() {
+  const tableEl = document.getElementById('yearlyHrTable');
+  if (!tableEl) return;
+  tableEl.innerHTML = `
+    <thead><tr>
+      <th rowspan="2" style="vertical-align: middle;">HR</th>
+      <th colspan="3" style="text-align: center; border-left: 1px solid var(--border);">2025 全年</th>
+      <th colspan="3" style="text-align: center; border-left: 1px solid var(--border);">2026 至今 <span class="formula">实时</span></th>
+    </tr><tr>
+      <th style="border-left: 1px solid var(--border);">社招</th>
+      <th>实习</th>
+      <th>总 OFFER</th>
+      <th style="border-left: 1px solid var(--border);">社招</th>
+      <th>实习</th>
+      <th>总 OFFER</th>
+    </tr></thead>
+    <tbody>
+      ${rows.map(r => `
+        <tr>
+          <td>${escapeHtml(r.name)}</td>
+          <td style="border-left: 1px solid var(--border);"><span class="num">${dash(r.s25_shehui)}</span></td>
+          <td><span class="num">${dash(r.s25_intern)}</span></td>
+          <td><span class="num" style="color:var(--text-1); font-weight:700">${dash(r.s25_total)}</span></td>
+          <td style="border-left: 1px solid var(--border);"><span class="num">${fmtNum(r.s26_shehui)}</span></td>
+          <td><span class="num">${fmtNum(r.s26_intern)}</span></td>
+          <td><span class="num" style="color:var(--primary); font-weight:700">${fmtNum(r.s26_total)}</span></td>
+        </tr>
+      `).join('')}
+      <tr style="border-top: 2px solid var(--border-strong);">
+        <td><strong>合计</strong></td>
+        <td style="border-left: 1px solid var(--border);"><span class="num">${dash(dimensional ? null : rows.reduce((s, r) => s + (r.s25_shehui||0), 0))}</span></td>
+        <td><span class="num">${dash(dimensional ? null : rows.reduce((s, r) => s + (r.s25_intern||0), 0))}</span></td>
+        <td><span class="num">${dash(sum25)}</span></td>
+        <td style="border-left: 1px solid var(--border);"><span class="num">${fmtNum(rows.reduce((s, r) => s + r.s26_shehui, 0))}</span></td>
+        <td><span class="num">${fmtNum(rows.reduce((s, r) => s + r.s26_intern, 0))}</span></td>
+        <td><span class="num">${fmtNum(sum26)}</span></td>
+      </tr>
+    </tbody>
+  `;
+}
+
+function init() {
+  applyTheme(STATE.theme);
+  buildThemeMenu();
+  document.getElementById('themeBtn').addEventListener('click', e => {
+    e.stopPropagation();
+    document.getElementById('themeMenu').classList.toggle('is-open');
+  });
+  document.getElementById('updatedText').textContent = '数据更新于 ' + PAYLOAD.generated_at;
+  buildFilterControls();
+  bindFilters();
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  document.getElementById('modalBackdrop').addEventListener('click', e => {
+    if (e.target === document.getElementById('modalBackdrop')) closeModal();
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+  window.addEventListener('resize', () => {
+    for (const k in echarts_instances) { try { echarts_instances[k].resize(); } catch(e) {} }
+  });
+  renderAll();
+}
+
+if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', init); } else { init(); }
+</script>
+</body>
+</html>

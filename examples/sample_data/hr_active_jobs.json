@@ -1,0 +1,14 @@
+{
+  "demo_hr_001": {
+    "recruiter_name": "示例HR甲",
+    "count": 2,
+    "count_shehui": 1,
+    "count_xiaozhao": 1
+  },
+  "demo_hr_002": {
+    "recruiter_name": "示例HR乙",
+    "count": 1,
+    "count_shehui": 1,
+    "count_xiaozhao": 0
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "demo_job_001": {
+    "title": "客户端开发工程师",
+    "process_type": 1,
+    "active": true,
+    "active_status": 1,
+    "recruiter_id": "demo_hr_001",
+    "recruiter_name": "示例HR甲",
+    "dept": "工作室 A",
+    "biz": "心动",
+    "apps": 3,
+    "interview": 2,
+    "bishi": 0,
+    "offer": 1,
+    "onboard": 1
+  },
+  "demo_job_002": {
+    "title": "产品运营实习生",
+    "process_type": 2,
+    "active": true,
+    "active_status": 1,
+    "recruiter_id": "demo_hr_001",
+    "recruiter_name": "示例HR甲",
+    "dept": "职能部门",
+    "biz": "TapTap",
+    "apps": 2,
+    "interview": 1,
+    "bishi": 1,
+    "offer": 1,
+    "onboard": 0
+  },
+  "demo_job_003": {
+    "title": "后端开发工程师",
+    "process_type": 1,
+    "active": true,
+    "active_status": 1,
+    "recruiter_id": "demo_hr_002",
+    "recruiter_name": "示例HR乙",
+    "dept": "工作室 B",
+    "biz": "其他",
+    "apps": 2,
+    "interview": 1,
+    "bishi": 0,
+    "offer": 1,
+    "onboard": 0
+  }
+}

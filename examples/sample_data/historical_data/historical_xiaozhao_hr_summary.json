@@ -1,0 +1,13 @@
+{
+  "示例HR甲": {
+    "offer_count": 1,
+    "offer_total_high_level": 0,
+    "interview_count": 2,
+    "onboard_count": 0,
+    "channel_onboard_count": 0,
+    "jobs_count": 1,
+    "accept_rate": 0.5,
+    "interview_rate": 0.4,
+    "pending_onboard_count": 1
+  }
+}

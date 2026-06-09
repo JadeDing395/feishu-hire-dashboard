@@ -1,0 +1,34 @@
+[
+  {
+    "dept_l2": "工作室 A",
+    "dept_l3": "项目组 A",
+    "job_title": "客户端开发工程师",
+    "talent_name": "历史候选人甲",
+    "job_level": "2-2",
+    "recruiter_name": "示例HR甲",
+    "offer_sender_name": "示例HR甲",
+    "channel_leaf": "内部推荐",
+    "referrer_name": "推荐人甲",
+    "recruit_start": "2026-01-02",
+    "offer_sent": "2026-02-01",
+    "expected_onboard": "2026-03-01",
+    "accepted": true,
+    "onboarded": true
+  },
+  {
+    "dept_l2": "工作室 B",
+    "dept_l3": "项目组 B",
+    "job_title": "后端开发工程师",
+    "talent_name": "历史候选人乙",
+    "job_level": "3-1",
+    "recruiter_name": "示例HR乙",
+    "offer_sender_name": "示例HR乙",
+    "channel_leaf": "示例招聘网站",
+    "referrer_name": "",
+    "recruit_start": "2026-01-10",
+    "offer_sent": "2026-02-10",
+    "expected_onboard": "2026-03-10",
+    "accepted": false,
+    "onboarded": false
+  }
+]
